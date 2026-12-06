@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (node ${{ matrix.node }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        node: [18, 20, 22]
+        include:
+          - os: macos-latest
+            node: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Plugin manifests are valid JSON
+        run: node -e "for (const f of ['.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', 'hooks/hooks.json', 'package.json']) JSON.parse(require('fs').readFileSync(f, 'utf8'))"
+      - name: Tests
+        run: node --test test/*.mjs
+      - name: Built-in themes pass the checker
+        run: for t in themes/*/theme.json; do node scripts/check-theme.mjs "$t"; done
+      - name: Demo page builds
+        run: node scripts/build-standalone.mjs
+
+  windows:
+    # Most users of the plugin are on Windows; kept separate so a Windows-only
+    # problem is visible without hiding the result of the main matrix.
+    runs-on: windows-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test "test/*.mjs"

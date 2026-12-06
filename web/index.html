@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kantor</title>
+<link rel="icon" type="image/svg+xml" href="assets/kantor-mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div class="canvas-wrap" id="stage">
+  <canvas id="office" aria-label="Office with AI agents as characters"></canvas>
+  <canvas id="office3d" aria-label="3D office with AI agents as characters"></canvas>
+  <canvas id="overlay" aria-hidden="true"></canvas>
+  <div id="empty" class="empty" hidden>
+    <p class="empty-title" data-t="ui.empty"></p>
+    <p data-t="ui.emptyHint"></p>
+    <button id="empty-demo" type="button" data-t="ui.runDemo"></button>
+  </div>
+  <p id="hint" class="hint" data-t="ui.hint"></p>
+</div>
+
+<header class="bar">
+  <div class="brand">
+    <img class="logo" src="assets/kantor-mark.svg" alt="" width="22" height="22">
+    <span class="brand-name">Kantor</span>
+    <span id="mode" class="mode">…</span>
+  </div>
+  <nav id="rooms" class="rooms" aria-label="Rooms"></nav>
+  <div class="bar-right">
+    <p class="stats"><b id="stat-active">0</b>/<b id="stat-agents">0</b> <span data-t="ui.agents"></span> <span class="sep" aria-hidden="true">·</span> <b id="stat-tokens">0</b> <span data-t="ui.tokens"></span></p>
+    <label id="speed-wrap" class="speed" hidden><span class="sr" data-t="ui.speed"></span>
+      <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+    </label>
+    <button id="demo" type="button" class="quiet"></button>
+    <div class="panel-switch" role="group" data-ta="ui.panels">
+      <button type="button" data-open="team" aria-pressed="false" aria-controls="drawer" data-t="tab.team"></button>
+      <button type="button" data-open="project" aria-pressed="false" aria-controls="drawer" data-t="tab.project"></button>
+      <button type="button" data-open="theme" aria-pressed="false" aria-controls="drawer" data-t="tab.theme"></button>
+      <button type="button" data-open="log" aria-pressed="false" aria-controls="drawer" data-t="tab.log"></button>
+    </div>
+    <div class="music">
+      <button id="music" type="button" class="icon" aria-pressed="false"></button>
+      <input id="music-vol" type="range" min="0" max="100" step="1" value="50" hidden>
+    </div>
+    <button id="view" type="button" class="icon text" aria-label="3D / 2D"></button>
+    <select id="lang" class="quiet-select" aria-label="Language"><option value="id">ID</option><option value="en">EN</option></select>
+    <button id="focus-mode" type="button" class="icon" aria-pressed="false">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+  </div>
+</header>
+
+<aside id="drawer" class="drawer" hidden aria-labelledby="drawer-title">
+  <div class="drawer-head">
+    <h2 id="drawer-title" class="sr"></h2>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="team" aria-selected="true" data-t="tab.team"></button>
+      <button type="button" role="tab" data-tab="project" aria-selected="false" data-t="tab.project"></button>
+      <button type="button" role="tab" data-tab="theme" aria-selected="false" data-t="tab.theme"></button>
+      <button type="button" role="tab" data-tab="log" aria-selected="false" data-t="tab.log"></button>
+    </div>
+    <button id="drawer-close" type="button" class="icon" data-ta="ui.close">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+  </div>
+  <div class="panel" data-panel="team">
+    <div class="row two">
+      <button id="hire" type="button" data-t="team.hire"></button>
+      <button id="install-team" type="button" class="secondary" data-t="team.install"></button>
+    </div>
+    <div id="model-share" class="model-share" aria-label="token per model"></div>
+    <ul id="cards"></ul>
+    <h3 data-t="team.roster"></h3>
+    <ul id="roster" class="roster"></ul>
+  </div>
+  <div class="panel" data-panel="project" hidden>
+    <div class="row">
+      <select id="project" aria-label="Project"></select>
+      <button id="add-project" type="button" class="secondary small" data-t="project.add"></button>
+    </div>
+    <form id="add-project-form" class="inline-form" hidden>
+      <input id="add-project-path" type="text" data-tp="project.pathPlaceholder" spellcheck="false">
+      <button type="submit" class="small" data-t="project.addGo"></button>
+    </form>
+    <h3 data-t="project.worktrees"></h3>
+    <ul id="worktrees" class="list"></ul>
+    <h3 data-t="project.cabinet"></h3>
+    <ul id="folders" class="cabinet"></ul>
+    <h3 data-t="project.recent"></h3>
+    <ol id="touches" class="touches"></ol>
+  </div>
+  <div class="panel" data-panel="theme" hidden>
+    <ul id="themes" class="list"></ul>
+    <h3 data-t="theme.new"></h3>
+    <form id="theme-form" class="stack-form">
+      <textarea id="theme-desc" rows="3" data-tp="theme.placeholder"></textarea>
+      <button id="theme-make" type="submit" data-t="theme.make"></button>
+    </form>
+    <div id="theme-draft" class="draft" hidden></div>
+  </div>
+  <div class="panel log" data-panel="log" hidden>
+    <ol id="log"></ol>
+  </div>
+</aside>
+
+<div class="dock">
+  <div id="runs" class="runs" aria-live="polite"></div>
+  <section id="chat-panel" class="chat" aria-labelledby="chat-title" hidden>
+    <div class="chat-head">
+      <h2 id="chat-title" data-t="chat.title"></h2>
+      <select id="chat-session" aria-label="Sesi"></select>
+      <button id="chat-grow" type="button" class="link" data-t="chat.grow"></button>
+    </div>
+    <ol id="chat" class="chat-list" aria-live="polite"></ol>
+  </section>
+  <div id="fun" class="fun">
+    <div id="fun-panel" class="fun-panel" hidden>
+      <label class="fun-where"><span data-t="crowd.where"></span><select id="fun-room"></select></label>
+      <div class="fun-btns" role="group">
+        <button type="button" data-crowd="rapat" data-t="crowd.btn.rapat"></button>
+        <button type="button" data-crowd="kumpul" data-t="crowd.btn.kumpul"></button>
+        <button type="button" data-crowd="baris" data-t="crowd.btn.baris"></button>
+        <button type="button" data-crowd="hormat" data-t="crowd.btn.hormat"></button>
+        <button type="button" data-crowd="absen" data-t="crowd.btn.absen"></button>
+        <button type="button" data-crowd="joget" data-t="crowd.btn.joget"></button>
+        <button type="button" data-crowd="ngopi" data-t="crowd.btn.ngopi"></button>
+        <button type="button" data-crowd="bubar" data-t="crowd.btn.bubar" class="fun-stop"></button>
+      </div>
+      <p class="fun-tip" data-t="crowd.tip"></p>
+    </div>
+  </div>
+  <form id="cmd" class="cmd" autocomplete="off">
+    <button id="chat-toggle" type="button" class="dock-btn" aria-expanded="false" aria-controls="chat-panel"><span data-t="chat.title"></span><span id="chat-badge" class="badge-count" hidden></span></button>
+    <select id="cmd-target" aria-label="Tujuan"></select>
+    <select id="cmd-mode" aria-label="Izin">
+      <option value="acceptEdits" data-t="cmd.modeEdits"></option>
+      <option value="plan" data-t="cmd.modePlan"></option>
+      <option value="auto" data-t="cmd.modeAuto"></option>
+    </select>
+    <textarea id="cmd-text" rows="1" data-tp="cmd.placeholder"></textarea>
+    <button id="cmd-send" type="submit" data-t="cmd.send"></button>
+    <button id="fun-toggle" type="button" class="dock-btn" aria-expanded="false" aria-controls="fun-panel" data-t="crowd.title"></button>
+    <p id="cmd-note" class="cmd-note" role="status"></p>
+  </form>
+</div>
+
+<dialog id="modal" class="modal">
+  <form method="dialog" class="modal-box" id="hire-form">
+    <h2 data-t="hire.title"></h2>
+    <label class="field"><span data-t="hire.describe"></span>
+      <textarea id="hire-desc" rows="3" data-tp="hire.placeholder"></textarea>
+    </label>
+    <div class="field">
+      <span><span data-t="hire.skills"></span> <span class="hint-inline" data-t="hire.skillsHint"></span></span>
+      <input id="hire-skill-filter" type="text" data-tp="hire.skillFilter" spellcheck="false">
+      <div id="hire-skills" class="chips" role="group"></div>
+    </div>
+    <div class="row">
+      <label class="field grow"><span data-t="hire.project"></span><select id="hire-project"></select></label>
+      <label class="field"><span data-t="hire.scope"></span>
+        <select id="hire-scope"><option value="project" data-t="hire.scopeProject"></option><option value="user" data-t="hire.scopeUser"></option></select>
+      </label>
+    </div>
+    <div id="hire-result" hidden>
+      <label class="field"><span data-t="hire.draft"></span><textarea id="hire-md" rows="14" spellcheck="false"></textarea></label>
+    </div>
+    <p id="hire-status" class="status" role="status"></p>
+    <div class="modal-actions">
+      <button type="button" class="secondary" id="hire-cancel" data-t="ui.cancel"></button>
+      <button type="button" class="secondary" id="hire-draft" data-t="hire.makeDraft"></button>
+      <button type="button" id="hire-save" data-t="hire.save" disabled></button>
+    </div>
+  </form>
+</dialog>
+<dialog id="team-modal" class="modal">
+  <form method="dialog" class="modal-box" id="team-form">
+    <h2 data-t="teamm.title"></h2>
+    <p class="muted" data-t="teamm.intro"></p>
+    <div class="row">
+      <label class="field grow"><span data-t="teamm.source"></span>
+        <select id="team-source">
+          <option value="builtin" data-t="teamm.builtin"></option>
+          <option value="folder" data-t="teamm.folder"></option>
+        </select>
+      </label>
+      <label class="field grow"><span data-t="hire.project"></span><select id="team-project"></select></label>
+    </div>
+    <label class="field" id="team-path-wrap" hidden><span data-t="teamm.path"></span>
+      <input id="team-path" type="text" data-tp="teamm.pathPlaceholder" spellcheck="false">
+    </label>
+    <ul id="team-list" class="team-list"></ul>
+    <p id="team-status" class="status" role="status"></p>
+    <div class="modal-actions">
+      <button type="button" class="secondary" id="team-cancel" data-t="ui.cancel"></button>
+      <button type="button" class="secondary" id="team-preview" data-t="teamm.preview"></button>
+      <button type="button" id="team-go" data-t="teamm.install" disabled></button>
+    </div>
+  </form>
+</dialog>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

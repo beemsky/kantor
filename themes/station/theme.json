@@ -1,0 +1,1763 @@
+{
+ "name": "Stasiun Luar Angkasa",
+ "description": "Stasiun orbit di atas Bumi: kupola anjungan, holo-meja di simpul pusat, arsip data, reaktor, kapsul tidur, dan dermaga.",
+ "ambience": { "style": "space" },
+ "tileSize": 16,
+ "map": [
+  "                  ########                  ",
+  "  ###########     #OOOOOO#     ###########  ",
+  "  #BBBBBBBBB#VVVV #,,,,,,# VVVV#SSSKRKSSS#  ",
+  "  #:::::::::#=====#,MMM,,#=====#.........#  ",
+  "  #:::::::::#VVVV #,,,,,,# VVVV#.........#  ",
+  "  #TT:::::::#     #P,,,,P#     #.........#  ",
+  "  #:::::::NN#     ###..###     #KK.....KK#  ",
+  "  ####..#####       #..#       #####..####  ",
+  "     #..#           #..#           #..#     ",
+  "     #..#         ###..###         #..#     ",
+  " #####..########  #WW..WW#  ########..##### ",
+  " #.D.....D.D..N#  #......#  #N..D.D.....D.# ",
+  " #.............####......####.............# ",
+  " #...................HH...................# ",
+  " #.D.....D.D.........Hh.........D.D.....D.# ",
+  " #.............####......####.............# ",
+  " #N........GG.P#  #......#  #P.GG........N# ",
+  " #####..########  #N....N#  ############### ",
+  "     #..#         ###..###                  ",
+  "     #..#           #..#                    ",
+  "  ####..#####       #..#                    ",
+  "  #ZZ;;;;ZZZ#     ###..###  VV  VV  VV  VV  ",
+  "  #;;;;;;;;;#     #U....U#  VV  VV  VV  VV  ",
+  "  #;;;;;;;;;#     #U....U#  VV  VV  VV  VV  ",
+  "  #;;;TT;;;;#     #......#================= ",
+  "  #;;;;;;;;;#     #......#  VV  VV  VV  VV  ",
+  "  #C;;;;;;PP#     #Y....Y#  VV  VV  VV  VV  ",
+  "  ###########     ###__###  VV  VV  VV  VV  ",
+  "                     <>                     ",
+  "                                            "
+ ],
+ "legend": {
+  " ": {
+   "type": "void"
+  },
+  "#": {
+   "type": "wall"
+  },
+  ".": {
+   "type": "floor",
+   "variant": "metal"
+  },
+  ",": {
+   "type": "floor",
+   "variant": "carpet"
+  },
+  ":": {
+   "type": "floor",
+   "variant": "tile"
+  },
+  ";": {
+   "type": "floor",
+   "variant": "carpet2"
+  },
+  "_": {
+   "type": "door"
+  },
+  "D": {
+   "type": "desk",
+   "base": "metal"
+  },
+  "M": {
+   "type": "bossdesk",
+   "base": "carpet"
+  },
+  "B": {
+   "type": "bookshelf",
+   "base": "tile"
+  },
+  "W": {
+   "type": "whiteboard",
+   "base": "metal"
+  },
+  "S": {
+   "type": "server",
+   "base": "metal"
+  },
+  "C": {
+   "type": "coffee",
+   "base": "carpet2"
+  },
+  "P": {
+   "type": "plant"
+  },
+  "T": {
+   "type": "table"
+  },
+  "H": {
+   "type": "prop",
+   "label": "Holo-meja",
+   "base": "metal",
+   "boxes": [
+    {
+     "size": [
+      1,
+      0.34,
+      1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "bossDesk"
+    },
+    {
+     "size": [
+      1,
+      0.05,
+      1
+     ],
+     "at": [
+      0,
+      0.34,
+      0
+     ],
+     "color": "holoDim",
+     "glow": true
+    },
+    {
+     "size": [
+      0.12,
+      0.03,
+      0.12
+     ],
+     "at": [
+      0,
+      0.39,
+      0
+     ],
+     "color": "holo",
+     "glow": true,
+     "shape": "cylinder"
+    }
+   ]
+  },
+  "h": {
+   "type": "prop",
+   "label": "Holo-meja",
+   "base": "metal",
+   "boxes": [
+    {
+     "size": [
+      1,
+      0.34,
+      1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "bossDesk"
+    },
+    {
+     "size": [
+      1,
+      0.05,
+      1
+     ],
+     "at": [
+      0,
+      0.34,
+      0
+     ],
+     "color": "holoDim",
+     "glow": true
+    },
+    {
+     "size": [
+      0.5,
+      0.06,
+      0.5
+     ],
+     "at": [
+      -0.5,
+      0.39,
+      -0.5
+     ],
+     "color": "holo",
+     "glow": true,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.62,
+      0.62,
+      0.62
+     ],
+     "at": [
+      -0.5,
+      0.55,
+      -0.5
+     ],
+     "color": "holo",
+     "glow": true,
+     "shape": "sphere"
+    },
+    {
+     "size": [
+      0.95,
+      0.03,
+      0.95
+     ],
+     "at": [
+      -0.5,
+      0.84,
+      -0.5
+     ],
+     "color": "paper",
+     "glow": true,
+     "shape": "cylinder"
+    }
+   ]
+  },
+  "O": {
+   "type": "prop",
+   "label": "Jendela kupola",
+   "base": "carpet",
+   "boxes": [
+    {
+     "size": [
+      1,
+      0.3,
+      0.3
+     ],
+     "at": [
+      0,
+      0,
+      -0.34
+     ],
+     "color": "hullTrim"
+    },
+    {
+     "size": [
+      0.86,
+      0.7,
+      0.08
+     ],
+     "at": [
+      0,
+      0.3,
+      -0.4
+     ],
+     "color": "glass",
+     "glow": true
+    },
+    {
+     "size": [
+      0.06,
+      0.74,
+      0.12
+     ],
+     "at": [
+      -0.47,
+      0.3,
+      -0.38
+     ],
+     "color": "hull"
+    },
+    {
+     "size": [
+      1,
+      0.08,
+      0.14
+     ],
+     "at": [
+      0,
+      1,
+      -0.38
+     ],
+     "color": "hull"
+    }
+   ]
+  },
+  "N": {
+   "type": "prop",
+   "label": "Konsol",
+   "base": "metal",
+   "boxes": [
+    {
+     "size": [
+      0.8,
+      0.5,
+      0.5
+     ],
+     "at": [
+      0,
+      0,
+      -0.15
+     ],
+     "color": "hull"
+    },
+    {
+     "size": [
+      0.64,
+      0.05,
+      0.34
+     ],
+     "at": [
+      0,
+      0.5,
+      -0.13
+     ],
+     "color": "screenOn"
+    },
+    {
+     "size": [
+      0.2,
+      0.04,
+      0.08
+     ],
+     "at": [
+      -0.15,
+      0.55,
+      -0.1
+     ],
+     "color": "led",
+     "glow": true
+    },
+    {
+     "size": [
+      0.1,
+      0.04,
+      0.08
+     ],
+     "at": [
+      0.18,
+      0.55,
+      -0.1
+     ],
+     "color": "ledAlt",
+     "glow": true
+    }
+   ]
+  },
+  "G": {
+   "type": "prop",
+   "label": "Kotak eksperimen",
+   "base": "metal",
+   "boxes": [
+    {
+     "size": [
+      0.94,
+      0.34,
+      0.6
+     ],
+     "at": [
+      0,
+      0,
+      0.1
+     ],
+     "color": "hull"
+    },
+    {
+     "size": [
+      0.86,
+      0.34,
+      0.52
+     ],
+     "at": [
+      0,
+      0.34,
+      0.1
+     ],
+     "color": "glass",
+     "shape": "cylinder",
+     "axis": "x"
+    },
+    {
+     "size": [
+      0.16,
+      0.16,
+      0.06
+     ],
+     "at": [
+      -0.2,
+      0.4,
+      0.38
+     ],
+     "color": "hullTrim",
+     "shape": "cylinder",
+     "axis": "z"
+    },
+    {
+     "size": [
+      0.16,
+      0.16,
+      0.06
+     ],
+     "at": [
+      0.2,
+      0.4,
+      0.38
+     ],
+     "color": "hullTrim",
+     "shape": "cylinder",
+     "axis": "z"
+    }
+   ]
+  },
+  "R": {
+   "type": "prop",
+   "label": "Inti reaktor",
+   "base": "metal",
+   "boxes": [
+    {
+     "size": [
+      0.9,
+      0.2,
+      0.9
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "hullTrim",
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.5,
+      1.1,
+      0.5
+     ],
+     "at": [
+      0,
+      0.2,
+      0
+     ],
+     "color": "led",
+     "shape": "cylinder",
+     "glow": true
+    },
+    {
+     "size": [
+      0.72,
+      0.1,
+      0.72
+     ],
+     "at": [
+      0,
+      0.55,
+      0
+     ],
+     "color": "hull",
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.72,
+      0.1,
+      0.72
+     ],
+     "at": [
+      0,
+      0.95,
+      0
+     ],
+     "color": "hull",
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.8,
+      0.25,
+      0.8
+     ],
+     "at": [
+      0,
+      1.3,
+      0
+     ],
+     "color": "hullTrim",
+     "shape": "dome"
+    }
+   ]
+  },
+  "K": {
+   "type": "prop",
+   "label": "Tangki pendingin",
+   "base": "metal",
+   "boxes": [
+    {
+     "size": [
+      0.96,
+      0.46,
+      0.46
+     ],
+     "at": [
+      0,
+      0.1,
+      -0.1
+     ],
+     "color": "hull",
+     "shape": "cylinder",
+     "axis": "x"
+    },
+    {
+     "size": [
+      0.1,
+      0.5,
+      0.5
+     ],
+     "at": [
+      0,
+      0.08,
+      -0.1
+     ],
+     "color": "solarFrame",
+     "shape": "cylinder",
+     "axis": "x"
+    },
+    {
+     "size": [
+      0.1,
+      0.1,
+      0.4
+     ],
+     "at": [
+      -0.3,
+      0,
+      -0.1
+     ],
+     "color": "hullTrim"
+    },
+    {
+     "size": [
+      0.1,
+      0.1,
+      0.4
+     ],
+     "at": [
+      0.3,
+      0,
+      -0.1
+     ],
+     "color": "hullTrim"
+    }
+   ]
+  },
+  "Z": {
+   "type": "prop",
+   "label": "Kapsul tidur",
+   "base": "carpet2",
+   "seat": true,
+   "boxes": [
+    {
+     "size": [
+      0.92,
+      0.18,
+      0.8
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "hull"
+    },
+    {
+     "size": [
+      0.7,
+      0.08,
+      0.66
+     ],
+     "at": [
+      0,
+      0.18,
+      0.04
+     ],
+     "color": "couch"
+    },
+    {
+     "size": [
+      0.92,
+      0.8,
+      0.14
+     ],
+     "at": [
+      0,
+      0.18,
+      -0.42
+     ],
+     "color": "hull"
+    },
+    {
+     "size": [
+      0.92,
+      0.36,
+      0.36
+     ],
+     "at": [
+      0,
+      0.82,
+      -0.3
+     ],
+     "color": "hullTrim",
+     "shape": "cylinder",
+     "axis": "x"
+    },
+    {
+     "size": [
+      0.3,
+      0.1,
+      0.04
+     ],
+     "at": [
+      0,
+      0.66,
+      -0.33
+     ],
+     "color": "led",
+     "glow": true
+    }
+   ]
+  },
+  "U": {
+   "type": "prop",
+   "label": "Loker baju antariksa",
+   "base": "metal",
+   "boxes": [
+    {
+     "size": [
+      0.7,
+      1.1,
+      0.4
+     ],
+     "at": [
+      0,
+      0,
+      -0.2
+     ],
+     "color": "hullTrim"
+    },
+    {
+     "size": [
+      0.4,
+      0.5,
+      0.2
+     ],
+     "at": [
+      0,
+      0.2,
+      0.06
+     ],
+     "color": "suit"
+    },
+    {
+     "size": [
+      0.34,
+      0.32,
+      0.3
+     ],
+     "at": [
+      0,
+      0.72,
+      0.04
+     ],
+     "color": "suit",
+     "shape": "sphere"
+    },
+    {
+     "size": [
+      0.22,
+      0.16,
+      0.06
+     ],
+     "at": [
+      0,
+      0.8,
+      0.18
+     ],
+     "color": "gold",
+     "glow": true
+    }
+   ]
+  },
+  "Y": {
+   "type": "prop",
+   "label": "Tabung oksigen",
+   "base": "metal",
+   "boxes": [
+    {
+     "size": [
+      0.3,
+      0.8,
+      0.3
+     ],
+     "at": [
+      -0.18,
+      0,
+      0
+     ],
+     "color": "suit",
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.3,
+      0.8,
+      0.3
+     ],
+     "at": [
+      0.18,
+      0,
+      0
+     ],
+     "color": "suit",
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.3,
+      0.18,
+      0.3
+     ],
+     "at": [
+      -0.18,
+      0.8,
+      0
+     ],
+     "color": "gold",
+     "shape": "dome"
+    },
+    {
+     "size": [
+      0.3,
+      0.18,
+      0.3
+     ],
+     "at": [
+      0.18,
+      0.8,
+      0
+     ],
+     "color": "gold",
+     "shape": "dome"
+    }
+   ]
+  },
+  "<": {
+   "type": "prop",
+   "label": "Wahana sandar",
+   "base": "metal",
+   "boxes": [
+    {
+     "size": [
+      1,
+      0.8,
+      0.8
+     ],
+     "at": [
+      0,
+      0.05,
+      -0.1
+     ],
+     "color": "hull",
+     "shape": "cylinder",
+     "axis": "x"
+    },
+    {
+     "size": [
+      0.14,
+      0.86,
+      0.86
+     ],
+     "at": [
+      0.43,
+      0.02,
+      -0.1
+     ],
+     "color": "gold",
+     "shape": "cylinder",
+     "axis": "x"
+    },
+    {
+     "size": [
+      0.2,
+      0.2,
+      0.06
+     ],
+     "at": [
+      0,
+      0.4,
+      0.31
+     ],
+     "color": "glass",
+     "shape": "cylinder",
+     "axis": "z",
+     "glow": true
+    },
+    {
+     "size": [
+      0.5,
+      0.04,
+      0.5
+     ],
+     "at": [
+      -0.25,
+      0.4,
+      0.25
+     ],
+     "color": "solar"
+    }
+   ]
+  },
+  ">": {
+   "type": "prop",
+   "label": "Wahana sandar",
+   "base": "metal",
+   "boxes": [
+    {
+     "size": [
+      0.6,
+      0.8,
+      0.8
+     ],
+     "at": [
+      -0.2,
+      0.05,
+      -0.1
+     ],
+     "color": "hull",
+     "shape": "cylinder",
+     "axis": "x"
+    },
+    {
+     "size": [
+      0.5,
+      0.6,
+      0.6
+     ],
+     "at": [
+      0.25,
+      0.15,
+      -0.1
+     ],
+     "color": "hullTrim",
+     "shape": "sphere"
+    },
+    {
+     "size": [
+      0.2,
+      0.2,
+      0.06
+     ],
+     "at": [
+      -0.2,
+      0.4,
+      0.31
+     ],
+     "color": "glass",
+     "shape": "cylinder",
+     "axis": "z",
+     "glow": true
+    },
+    {
+     "size": [
+      0.5,
+      0.04,
+      0.5
+     ],
+     "at": [
+      0.25,
+      0.4,
+      0.25
+     ],
+     "color": "solar"
+    }
+   ]
+  },
+  "V": {
+   "type": "prop",
+   "label": "Panel surya",
+   "base": "metal",
+   "sprite": [
+    {
+     "rect": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "color": "solarFrame"
+    },
+    {
+     "rect": [
+      1,
+      1,
+      6,
+      4
+     ],
+     "color": "solar"
+    },
+    {
+     "rect": [
+      9,
+      1,
+      6,
+      4
+     ],
+     "color": "solar"
+    },
+    {
+     "rect": [
+      1,
+      6,
+      6,
+      4
+     ],
+     "color": "solar"
+    },
+    {
+     "rect": [
+      9,
+      6,
+      6,
+      4
+     ],
+     "color": "solar"
+    },
+    {
+     "rect": [
+      1,
+      11,
+      6,
+      4
+     ],
+     "color": "solar"
+    },
+    {
+     "rect": [
+      9,
+      11,
+      6,
+      4
+     ],
+     "color": "solar"
+    }
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.08,
+      0.3,
+      0.08
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "hullTrim"
+    },
+    {
+     "size": [
+      0.98,
+      0.05,
+      0.98
+     ],
+     "at": [
+      0,
+      0.3,
+      0
+     ],
+     "color": "solarFrame"
+    },
+    {
+     "size": [
+      0.44,
+      0.02,
+      0.9
+     ],
+     "at": [
+      -0.23,
+      0.35,
+      0
+     ],
+     "color": "solar"
+    },
+    {
+     "size": [
+      0.44,
+      0.02,
+      0.9
+     ],
+     "at": [
+      0.23,
+      0.35,
+      0
+     ],
+     "color": "solar"
+    }
+   ]
+  },
+  "=": {
+   "type": "prop",
+   "label": "Rangka penopang",
+   "base": "metal",
+   "sprite": [
+    {
+     "rect": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "color": "bg"
+    },
+    {
+     "rect": [
+      0,
+      3,
+      16,
+      2
+     ],
+     "color": "hull"
+    },
+    {
+     "rect": [
+      0,
+      11,
+      16,
+      2
+     ],
+     "color": "hull"
+    },
+    {
+     "rect": [
+      7,
+      5,
+      2,
+      6
+     ],
+     "color": "hullTrim"
+    }
+   ],
+   "boxes": [
+    {
+     "size": [
+      1,
+      0.12,
+      0.12
+     ],
+     "at": [
+      0,
+      0.18,
+      -0.2
+     ],
+     "color": "hull"
+    },
+    {
+     "size": [
+      1,
+      0.12,
+      0.12
+     ],
+     "at": [
+      0,
+      0.18,
+      0.2
+     ],
+     "color": "hull"
+    },
+    {
+     "size": [
+      0.1,
+      0.08,
+      0.5
+     ],
+     "at": [
+      0,
+      0.2,
+      0
+     ],
+     "color": "hullTrim"
+    }
+   ]
+  }
+ },
+ "spots": {
+  "desks": [
+   [
+    3,
+    12,
+    "up"
+   ],
+   [
+    9,
+    12,
+    "up"
+   ],
+   [
+    11,
+    12,
+    "up"
+   ],
+   [
+    32,
+    12,
+    "up"
+   ],
+   [
+    34,
+    12,
+    "up"
+   ],
+   [
+    40,
+    12,
+    "up"
+   ],
+   [
+    3,
+    15,
+    "up"
+   ],
+   [
+    9,
+    15,
+    "up"
+   ],
+   [
+    11,
+    15,
+    "up"
+   ],
+   [
+    32,
+    15,
+    "up"
+   ],
+   [
+    34,
+    15,
+    "up"
+   ],
+   [
+    40,
+    15,
+    "up"
+   ]
+  ],
+  "boss": [
+   [
+    21,
+    2,
+    "down"
+   ]
+  ],
+  "library": [
+   [
+    3,
+    3,
+    "up"
+   ],
+   [
+    5,
+    3,
+    "up"
+   ],
+   [
+    7,
+    3,
+    "up"
+   ],
+   [
+    9,
+    3,
+    "up"
+   ],
+   [
+    11,
+    3,
+    "up"
+   ],
+   [
+    3,
+    4,
+    "down"
+   ],
+   [
+    4,
+    4,
+    "down"
+   ]
+  ],
+  "whiteboard": [
+   [
+    19,
+    11,
+    "up"
+   ],
+   [
+    20,
+    11,
+    "up"
+   ],
+   [
+    23,
+    11,
+    "up"
+   ],
+   [
+    24,
+    11,
+    "up"
+   ]
+  ],
+  "server": [
+   [
+    32,
+    3,
+    "up"
+   ],
+   [
+    33,
+    3,
+    "up"
+   ],
+   [
+    34,
+    3,
+    "up"
+   ],
+   [
+    38,
+    3,
+    "up"
+   ],
+   [
+    39,
+    3,
+    "up"
+   ],
+   [
+    40,
+    3,
+    "up"
+   ]
+  ],
+  "lounge": [
+   [
+    3,
+    21,
+    "down",
+    true
+   ],
+   [
+    4,
+    21,
+    "down",
+    true
+   ],
+   [
+    9,
+    21,
+    "down",
+    true
+   ],
+   [
+    10,
+    21,
+    "down",
+    true
+   ],
+   [
+    11,
+    21,
+    "down",
+    true
+   ],
+   [
+    5,
+    24,
+    "right"
+   ],
+   [
+    8,
+    24,
+    "left"
+   ],
+   [
+    3,
+    25,
+    "down"
+   ]
+  ],
+  "briefing": [
+   [
+    21,
+    12,
+    "down"
+   ],
+   [
+    20,
+    13,
+    "right"
+   ],
+   [
+    23,
+    13,
+    "left"
+   ],
+   [
+    20,
+    14,
+    "right"
+   ],
+   [
+    23,
+    14,
+    "left"
+   ],
+   [
+    21,
+    15,
+    "up"
+   ],
+   [
+    22,
+    15,
+    "up"
+   ]
+  ],
+  "door": [
+   [
+    21,
+    27,
+    "up"
+   ],
+   [
+    22,
+    27,
+    "up"
+   ]
+  ]
+ },
+ "rooms": [
+  {
+   "id": "work",
+   "name": "Dek kerja",
+   "rect": [
+    1,
+    10,
+    42,
+    17
+   ],
+   "area": [
+    0,
+    0,
+    43,
+    29
+   ]
+  },
+  {
+   "id": "bridge",
+   "name": "Anjungan",
+   "rect": [
+    18,
+    0,
+    25,
+    6
+   ]
+  },
+  {
+   "id": "holo",
+   "name": "Holo-meja",
+   "rect": [
+    18,
+    9,
+    25,
+    18
+   ]
+  },
+  {
+   "id": "archive",
+   "name": "Arsip data",
+   "rect": [
+    2,
+    1,
+    12,
+    7
+   ]
+  },
+  {
+   "id": "reactor",
+   "name": "Reaktor",
+   "rect": [
+    31,
+    1,
+    41,
+    7
+   ]
+  },
+  {
+   "id": "lounge",
+   "name": "Kapsul istirahat",
+   "rect": [
+    2,
+    20,
+    12,
+    27
+   ]
+  },
+  {
+   "id": "dock",
+   "name": "Dermaga",
+   "rect": [
+    18,
+    21,
+    25,
+    28
+   ]
+  }
+ ],
+ "zones": {
+  "library": "Arsip data",
+  "whiteboard": "Holo-meja",
+  "server": "Reaktor",
+  "lounge": "Kapsul istirahat",
+  "boss": "Anjungan"
+ },
+ "activities": {
+  "arriving": {
+   "zone": "home",
+   "pose": "sit"
+  },
+  "idle": {
+   "zone": "home",
+   "pose": "sit"
+  },
+  "thinking": {
+   "zone": "stay",
+   "pose": "think"
+  },
+  "listening": {
+   "zone": "home",
+   "pose": "phone"
+  },
+  "planning": {
+   "zone": "whiteboard",
+   "pose": "write"
+  },
+  "delegating": {
+   "zone": "target",
+   "pose": "talk",
+   "at": "briefing",
+   "ms": 12000
+  },
+  "coding": {
+   "zone": "home",
+   "pose": "type",
+   "screen": "code"
+  },
+  "reading": {
+   "zone": "home",
+   "pose": "type",
+   "screen": "doc"
+  },
+  "research": {
+   "zone": "library",
+   "pose": "read"
+  },
+  "terminal": {
+   "zone": "server",
+   "pose": "type"
+  },
+  "waiting": {
+   "zone": "stay",
+   "pose": "raise"
+  },
+  "done": {
+   "zone": "lounge",
+   "pose": "coffee"
+  }
+ },
+ "characters": {
+  "pants": [
+   "#3b4252",
+   "#434c5e"
+  ],
+  "shirts": {
+   "boss": "#e5e9f0",
+   "generic": "#5e81ac"
+  },
+  "outfit": "astronaut",
+  "headgear": "space",
+  "suit": "#e8edf4"
+ },
+ "backdrop": {
+  "type": "space",
+  "planet": true,
+  "color": "#05060d",
+  "ocean": "#1d5fa8",
+  "land": "#3f8f52"
+ },
+ "structures": [
+  {
+   "type": "tube",
+   "rect": [
+    18,
+    0,
+    25,
+    6
+   ],
+   "axis": "y",
+   "height": 2.6
+  },
+  {
+   "type": "tube",
+   "rect": [
+    18,
+    9,
+    25,
+    18
+   ],
+   "axis": "y",
+   "height": 2.6
+  },
+  {
+   "type": "tube",
+   "rect": [
+    1,
+    10,
+    15,
+    17
+   ],
+   "axis": "x",
+   "height": 2.3
+  },
+  {
+   "type": "tube",
+   "rect": [
+    28,
+    10,
+    42,
+    17
+   ],
+   "axis": "x",
+   "height": 2.3
+  },
+  {
+   "type": "tube",
+   "rect": [
+    2,
+    1,
+    12,
+    7
+   ],
+   "axis": "x",
+   "height": 2.2
+  },
+  {
+   "type": "tube",
+   "rect": [
+    31,
+    1,
+    41,
+    7
+   ],
+   "axis": "x",
+   "height": 2.2
+  },
+  {
+   "type": "tube",
+   "rect": [
+    2,
+    20,
+    12,
+    27
+   ],
+   "axis": "x",
+   "height": 2.3
+  },
+  {
+   "type": "tube",
+   "rect": [
+    18,
+    21,
+    25,
+    27
+   ],
+   "axis": "y",
+   "height": 2.2
+  },
+  {
+   "type": "tube",
+   "rect": [
+    20,
+    7,
+    23,
+    8
+   ],
+   "axis": "y",
+   "height": 1.5,
+   "caps": false
+  },
+  {
+   "type": "tube",
+   "rect": [
+    20,
+    19,
+    23,
+    20
+   ],
+   "axis": "y",
+   "height": 1.5,
+   "caps": false
+  },
+  {
+   "type": "tube",
+   "rect": [
+    5,
+    8,
+    8,
+    9
+   ],
+   "axis": "y",
+   "height": 1.5,
+   "caps": false
+  },
+  {
+   "type": "tube",
+   "rect": [
+    35,
+    8,
+    38,
+    9
+   ],
+   "axis": "y",
+   "height": 1.5,
+   "caps": false
+  },
+  {
+   "type": "tube",
+   "rect": [
+    5,
+    18,
+    8,
+    19
+   ],
+   "axis": "y",
+   "height": 1.5,
+   "caps": false
+  },
+  {
+   "type": "tube",
+   "rect": [
+    16,
+    12,
+    17,
+    15
+   ],
+   "axis": "x",
+   "height": 1.5,
+   "caps": false
+  },
+  {
+   "type": "tube",
+   "rect": [
+    26,
+    12,
+    27,
+    15
+   ],
+   "axis": "x",
+   "height": 1.5,
+   "caps": false
+  }
+ ],
+ "palette": {
+  "bg": "#05060d",
+  "floor": "#3a4050",
+  "floorAlt": "#363c4b",
+  "floorLine": "#2a2f3c",
+  "tile": "#2f3545",
+  "tileLine": "#262b38",
+  "carpet": "#24324a",
+  "carpetDot": "#2c3d58",
+  "carpet2": "#2b2440",
+  "carpet2Dot": "#352c4e",
+  "wall": "#1c2233",
+  "wallTop": "#5b677f",
+  "wallTrim": "#11151f",
+  "baseboard": "#0b8ea8",
+  "door": "#4c5a73",
+  "doormat": "#d9a43a",
+  "desk": "#4c566a",
+  "deskTop": "#6b7891",
+  "deskEdge": "#3b4252",
+  "bossDesk": "#2e3a52",
+  "bossDeskTop": "#41506d",
+  "monitor": "#10131c",
+  "screenOff": "#151c2b",
+  "screenOn": "#04121c",
+  "paper": "#cfe9f5",
+  "paperLine": "#6fa6bf",
+  "code": [
+   "#5ff2ff",
+   "#7cffb2",
+   "#c792ea",
+   "#ffd166",
+   "#ff7eb6"
+  ],
+  "keyboard": "#8892a8",
+  "chair": "#232a3b",
+  "chairLight": "#3a4660",
+  "shelf": "#1d2433",
+  "shelfLight": "#283246",
+  "books": [
+   "#28c7d9",
+   "#2f8cff",
+   "#7cffb2",
+   "#9c7cff",
+   "#ff7eb6",
+   "#1fa3b5"
+  ],
+  "server": "#151b29",
+  "serverEdge": "#26324a",
+  "led": "#5ff2ff",
+  "ledAlt": "#ff5c8a",
+  "ledOff": "#123040",
+  "board": "#0c2233",
+  "boardFrame": "#2f8cff",
+  "ink": [
+   "#5ff2ff",
+   "#7cffb2",
+   "#ff7eb6"
+  ],
+  "pot": "#4c566a",
+  "potDark": "#3b4252",
+  "leaf": "#4fbf8b",
+  "leafDark": "#2f8f69",
+  "couch": "#34405c",
+  "couchDark": "#232b40",
+  "coffee": "#232a3b",
+  "coffeeAccent": "#5ff2ff",
+  "cup": "#e5e9f0",
+  "table": "#4c566a",
+  "tableEdge": "#3b4252",
+  "shadow": "rgba(0,0,0,0.35)",
+  "metal": "#434c60",
+  "metalLine": "#2f3647",
+  "hull": "#c9d1dc",
+  "hullTrim": "#7d8a9c",
+  "holo": "#5ff2ff",
+  "holoDim": "#1b6f86",
+  "glass": "#2f6fb0",
+  "solar": "#1f3f8f",
+  "solarFrame": "#c9a24a",
+  "suit": "#e8edf4",
+  "gold": "#d9a43a"
+ }
+}

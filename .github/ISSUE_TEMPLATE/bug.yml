@@ -1,0 +1,33 @@
+name: Bug report
+description: Something in the office or the bridge doesn't work as described
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start a Claude Code session in ...
+        2. Open http://127.0.0.1:7777
+        3. ...
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Kantor (shown in /plugin), Claude Code (`claude --version`), Node (`node --version`), operating system.
+      placeholder: Kantor 0.3.0, Claude Code 2.x, Node 22, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Bridge log
+      description: The last lines of `~/.kantor/bridge.log`, if the bridge is involved. Remove anything private first.
+      render: text

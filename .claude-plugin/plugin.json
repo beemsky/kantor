@@ -1,0 +1,21 @@
+{
+  "name": "kantor",
+  "displayName": "Kantor",
+  "version": "0.3.0",
+  "description": "A 3D office for your Claude Code team: watch every agent work, send prompts, hire subagents with their skills, and turn the office into any place you describe.",
+  "author": {
+    "name": "beemsky",
+    "url": "https://github.com/beemsky"
+  },
+  "homepage": "https://github.com/beemsky/kantor",
+  "repository": "https://github.com/beemsky/kantor",
+  "license": "MIT",
+  "keywords": [
+    "visualization",
+    "subagents",
+    "orchestrator",
+    "3d",
+    "themes",
+    "vibe-coding"
+  ]
+}

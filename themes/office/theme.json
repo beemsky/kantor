@@ -1,0 +1,914 @@
+{
+ "name": "Kantor",
+ "description": "Studio di atap gedung tinggi berbentuk L: ruang rapat kaca dengan meja bundar, perpustakaan, ruang server, ruang manajer, lounge, dan taman teras.",
+ "ambience": { "style": "lofi" },
+ "tileSize": 16,
+ "map": ["####################################", "#BBBBBBBP.PWWWWWWP.|P;;VV;P|#SSS:SS#", "#,,,,,,,,..........|;;;;o;;|#::::::#", "#,,TT,,,,..........|;;o12o;|#::::::#", "#,,,,,,,,..........|;;o34o;|#::S::S#", "#,,,,,,,,....TT....|;;;oo;;|#::::::#", "#q,,,,,,,..........|;;;;;;;|#::::::#", "#..................+-..----+###..###", "#........................P|,,,,,BBP#", "#P.........................,,,,,,,,#", "#..D.D.D.D.D.D.P..hhh..f...,,,,,,,,#", "#.........................|,,MMM,,,#", "#.........................|P,,,,,,,#", "#P..................+--..----------#", "#..D.D.D.D.D.D.P....|YdddddddddHdYI ", "#...................|dddddddddddddI ", "#...................|AddddddbUbddFI ", "#...................|ddddddddddddFI ", "#P;;;;;;;;.P.<>......dddggggggddddI ", "#;cccc;;;;...........dddgbbbggd===x ", "#;;;;;;;;;..........|dbbggggggI     ", "#;;TT;;;;;..::::::::|dddgggggYI     ", "#;;;;;;;;;..:::::RR:|ddddddd==x     ", "#CKK;;;;;;..::::::::|FFYdFFI        ", "#;;;;;;;;P..P::::::P|======x        ", "###############__####               "],
+ "legend": {
+  "1": {
+   "type": "prop",
+   "label": "Meja bundar",
+   "base": "carpet2",
+   "boxes": [
+    {
+     "size": [0.22, 0.34, 0.22],
+     "at": [0.32, 0, 0.32],
+     "color": "#39424e",
+     "shape": "cylinder"
+    },
+    {
+     "size": [1, 0.07, 1],
+     "at": [0.32, 0.34, 0.32],
+     "color": "#f3efe6",
+     "shape": "cylinder"
+    }
+   ]
+  },
+  "2": {
+   "type": "prop",
+   "label": "Meja bundar",
+   "base": "carpet2",
+   "boxes": [
+    {
+     "size": [0.22, 0.34, 0.22],
+     "at": [-0.32, 0, 0.32],
+     "color": "#39424e",
+     "shape": "cylinder"
+    },
+    {
+     "size": [1, 0.068, 1],
+     "at": [-0.32, 0.34, 0.32],
+     "color": "#f3efe6",
+     "shape": "cylinder"
+    }
+   ]
+  },
+  "3": {
+   "type": "prop",
+   "label": "Meja bundar",
+   "base": "carpet2",
+   "boxes": [
+    {
+     "size": [0.22, 0.34, 0.22],
+     "at": [0.32, 0, -0.32],
+     "color": "#39424e",
+     "shape": "cylinder"
+    },
+    {
+     "size": [1, 0.066, 1],
+     "at": [0.32, 0.34, -0.32],
+     "color": "#f3efe6",
+     "shape": "cylinder"
+    }
+   ]
+  },
+  "4": {
+   "type": "prop",
+   "label": "Meja bundar",
+   "base": "carpet2",
+   "boxes": [
+    {
+     "size": [0.22, 0.34, 0.22],
+     "at": [-0.32, 0, -0.32],
+     "color": "#39424e",
+     "shape": "cylinder"
+    },
+    {
+     "size": [1, 0.064, 1],
+     "at": [-0.32, 0.34, -0.32],
+     "color": "#f3efe6",
+     "shape": "cylinder"
+    }
+   ]
+  },
+  " ": {
+   "type": "void"
+  },
+  "#": {
+   "type": "wall"
+  },
+  ".": {
+   "type": "floor",
+   "variant": "tile"
+  },
+  ",": {
+   "type": "floor",
+   "variant": "carpet"
+  },
+  ";": {
+   "type": "floor",
+   "variant": "carpet2"
+  },
+  ":": {
+   "type": "floor",
+   "variant": "tile"
+  },
+  "d": {
+   "type": "floor",
+   "variant": "floor"
+  },
+  "g": {
+   "type": "floor",
+   "variant": "grass"
+  },
+  "_": {
+   "type": "door"
+  },
+  "D": {
+   "type": "desk",
+   "base": "tile"
+  },
+  "M": {
+   "type": "bossdesk",
+   "base": "carpet"
+  },
+  "B": {
+   "type": "bookshelf",
+   "base": "carpet"
+  },
+  "W": {
+   "type": "whiteboard",
+   "base": "tile"
+  },
+  "S": {
+   "type": "server",
+   "base": "tile"
+  },
+  "C": {
+   "type": "coffee",
+   "base": "carpet2"
+  },
+  "P": {
+   "type": "plant"
+  },
+  "T": {
+   "type": "table"
+  },
+  "c": {
+   "type": "couch",
+   "base": "carpet2",
+   "seat": true
+  },
+  "-": {
+   "type": "prop",
+   "label": "Dinding kaca",
+   "base": "tile",
+   "boxes": [
+    {
+     "size": [1, 0.16, 0.1],
+     "at": [0, 0, 0],
+     "color": "#39424e"
+    },
+    {
+     "size": [1, 0.22, 0.03],
+     "at": [0, 0.16, 0],
+     "color": "#a9d6e8"
+    },
+    {
+     "size": [0.05, 0.9, 0.07],
+     "at": [-0.47, 0.16, 0],
+     "color": "#39424e"
+    },
+    {
+     "size": [1, 0.05, 0.07],
+     "at": [0, 1.06, 0],
+     "color": "#39424e"
+    }
+   ]
+  },
+  "|": {
+   "type": "prop",
+   "label": "Dinding kaca",
+   "base": "tile",
+   "boxes": [
+    {
+     "size": [0.1, 0.16, 1],
+     "at": [0, 0, 0],
+     "color": "#39424e"
+    },
+    {
+     "size": [0.03, 0.22, 1],
+     "at": [0, 0.16, 0],
+     "color": "#a9d6e8"
+    },
+    {
+     "size": [0.07, 0.9, 0.05],
+     "at": [0, 0.16, -0.47],
+     "color": "#39424e"
+    },
+    {
+     "size": [0.07, 0.05, 1],
+     "at": [0, 1.06, 0],
+     "color": "#39424e"
+    }
+   ]
+  },
+  "+": {
+   "type": "prop",
+   "label": "Tiang kaca",
+   "base": "tile",
+   "boxes": [
+    {
+     "size": [0.14, 1.12, 0.14],
+     "at": [0, 0, 0],
+     "color": "#39424e"
+    }
+   ]
+  },
+  "o": {
+   "type": "prop",
+   "label": "Kursi rapat",
+   "base": "carpet2",
+   "seat": true,
+   "boxes": [
+    {
+     "size": [0.26, 0.03, 0.26],
+     "at": [0, 0, 0],
+     "color": "#39424e",
+     "shape": "cylinder"
+    },
+    {
+     "size": [0.07, 0.22, 0.07],
+     "at": [0, 0.03, 0],
+     "color": "#39424e",
+     "shape": "cylinder"
+    },
+    {
+     "size": [0.4, 0.06, 0.4],
+     "at": [0, 0.24, 0],
+     "color": "#e2a33b",
+     "shape": "cylinder"
+    }
+   ]
+  },
+  "V": {
+   "type": "prop",
+   "label": "Layar rapat",
+   "base": "carpet2",
+   "boxes": [
+    {
+     "size": [1, 0.56, 0.06],
+     "at": [0, 0.4, -0.42],
+     "color": "#1d232d"
+    },
+    {
+     "size": [0.9, 0.44, 0.02],
+     "at": [0, 0.46, -0.38],
+     "color": "#5fc8d8",
+     "glow": true
+    },
+    {
+     "size": [0.08, 0.4, 0.06],
+     "at": [0, 0, -0.42],
+     "color": "#39424e"
+    }
+   ]
+  },
+  "q": {
+   "type": "prop",
+   "label": "Lampu baca",
+   "base": "carpet",
+   "boxes": [
+    {
+     "size": [0.3, 0.04, 0.3],
+     "at": [0, 0, 0],
+     "color": "#39424e",
+     "shape": "cylinder"
+    },
+    {
+     "size": [0.05, 0.85, 0.05],
+     "at": [0, 0.04, 0],
+     "color": "#39424e",
+     "shape": "cylinder"
+    },
+    {
+     "size": [0.34, 0.24, 0.34],
+     "at": [0, 0.82, 0],
+     "color": "#ffe3a3",
+     "shape": "cone",
+     "glow": true
+    }
+   ]
+  },
+  "h": {
+   "type": "prop",
+   "label": "Meja diskusi tinggi",
+   "base": "tile",
+   "boxes": [
+    {
+     "size": [1, 0.07, 0.52],
+     "at": [0, 0.6, 0],
+     "color": "#d9b382"
+    },
+    {
+     "size": [0.08, 0.6, 0.4],
+     "at": [0, 0, 0],
+     "color": "#39424e"
+    },
+    {
+     "size": [0.2, 0.02, 0.16],
+     "at": [0.1, 0.67, 0],
+     "color": "#f7f5ee"
+    }
+   ]
+  },
+  "f": {
+   "type": "prop",
+   "label": "Dispenser air",
+   "base": "tile",
+   "boxes": [
+    {
+     "size": [0.42, 0.7, 0.4],
+     "at": [0, 0, 0],
+     "color": "#eef1f4"
+    },
+    {
+     "size": [0.34, 0.34, 0.34],
+     "at": [0, 0.7, 0],
+     "color": "#6fc3e8",
+     "shape": "cylinder"
+    },
+    {
+     "size": [0.1, 0.06, 0.04],
+     "at": [0, 0.46, 0.22],
+     "color": "#2f7fc1"
+    }
+   ]
+  },
+  "<": {
+   "type": "prop",
+   "label": "Meja pingpong",
+   "base": "tile",
+   "boxes": [
+    {
+     "size": [0.9, 0.06, 0.8],
+     "at": [0.05, 0.42, 0],
+     "color": "#1f7a6b"
+    },
+    {
+     "size": [0.07, 0.42, 0.6],
+     "at": [-0.3, 0, 0],
+     "color": "#39424e"
+    },
+    {
+     "size": [0.04, 0.12, 0.86],
+     "at": [0.48, 0.48, 0],
+     "color": "#f7f5ee"
+    }
+   ]
+  },
+  ">": {
+   "type": "prop",
+   "label": "Meja pingpong",
+   "base": "tile",
+   "boxes": [
+    {
+     "size": [0.9, 0.06, 0.8],
+     "at": [-0.05, 0.42, 0],
+     "color": "#1f7a6b"
+    },
+    {
+     "size": [0.07, 0.42, 0.6],
+     "at": [0.3, 0, 0],
+     "color": "#39424e"
+    },
+    {
+     "size": [0.09, 0.09, 0.09],
+     "at": [-0.1, 0.48, 0.15],
+     "color": "#ffffff",
+     "shape": "sphere"
+    }
+   ]
+  },
+  "K": {
+   "type": "prop",
+   "label": "Meja pantry",
+   "base": "carpet2",
+   "boxes": [
+    {
+     "size": [1, 0.52, 0.6],
+     "at": [0, 0, 0.05],
+     "color": "#2f5d62"
+    },
+    {
+     "size": [1, 0.06, 0.68],
+     "at": [0, 0.52, 0.05],
+     "color": "#f3efe6"
+    },
+    {
+     "size": [0.14, 0.14, 0.14],
+     "at": [0.2, 0.58, 0],
+     "color": "#e8684a",
+     "shape": "cylinder"
+    }
+   ]
+  },
+  "R": {
+   "type": "prop",
+   "label": "Meja resepsionis",
+   "base": "tile",
+   "boxes": [
+    {
+     "size": [1, 0.58, 0.45],
+     "at": [0, 0, 0],
+     "color": "#d9b382"
+    },
+    {
+     "size": [1, 0.06, 0.56],
+     "at": [0, 0.58, 0],
+     "color": "#f3efe6"
+    },
+    {
+     "size": [0.8, 0.08, 0.02],
+     "at": [0, 0.3, 0.24],
+     "color": "#5fc8d8",
+     "glow": true
+    }
+   ]
+  },
+  "=": {
+   "type": "prop",
+   "label": "Pagar kaca",
+   "base": "floor",
+   "boxes": [
+    {
+     "size": [1, 0.34, 0.03],
+     "at": [0, 0.06, 0],
+     "color": "#a9d6e8"
+    },
+    {
+     "size": [0.06, 0.46, 0.08],
+     "at": [-0.46, 0, 0],
+     "color": "#39424e"
+    },
+    {
+     "size": [1, 0.05, 0.09],
+     "at": [0, 0.44, 0],
+     "color": "#c9ced6"
+    }
+   ]
+  },
+  "I": {
+   "type": "prop",
+   "label": "Pagar kaca",
+   "base": "floor",
+   "boxes": [
+    {
+     "size": [0.03, 0.34, 1],
+     "at": [0, 0.06, 0],
+     "color": "#a9d6e8"
+    },
+    {
+     "size": [0.08, 0.46, 0.06],
+     "at": [0, 0, -0.46],
+     "color": "#39424e"
+    },
+    {
+     "size": [0.09, 0.05, 1],
+     "at": [0, 0.44, 0],
+     "color": "#c9ced6"
+    }
+   ]
+  },
+  "x": {
+   "type": "prop",
+   "label": "Tiang pagar",
+   "base": "floor",
+   "boxes": [
+    {
+     "size": [0.14, 0.52, 0.14],
+     "at": [0, 0, 0],
+     "color": "#39424e"
+    },
+    {
+     "size": [0.12, 0.1, 0.12],
+     "at": [0, 0.52, 0],
+     "color": "#ffe3a3",
+     "shape": "sphere",
+     "glow": true
+    }
+   ]
+  },
+  "Y": {
+   "type": "prop",
+   "label": "Pohon pot",
+   "base": "floor",
+   "boxes": [
+    {
+     "size": [0.6, 0.3, 0.6],
+     "at": [0, 0, 0],
+     "color": "#c8703f"
+    },
+    {
+     "size": [0.1, 0.6, 0.1],
+     "at": [0, 0.3, 0],
+     "color": "#7a5236",
+     "shape": "cylinder"
+    },
+    {
+     "size": [0.85, 0.7, 0.85],
+     "at": [0, 0.8, 0],
+     "color": "#3f9b54",
+     "shape": "sphere"
+    },
+    {
+     "size": [0.5, 0.45, 0.5],
+     "at": [0.1, 1.28, 0],
+     "color": "#5bb567",
+     "shape": "sphere"
+    }
+   ]
+  },
+  "F": {
+   "type": "prop",
+   "label": "Bak bunga",
+   "base": "grass",
+   "boxes": [
+    {
+     "size": [0.96, 0.24, 0.5],
+     "at": [0, 0, 0],
+     "color": "#8a5b3c"
+    },
+    {
+     "size": [0.42, 0.26, 0.38],
+     "at": [-0.24, 0.22, 0],
+     "color": "#4ea85a",
+     "shape": "dome"
+    },
+    {
+     "size": [0.42, 0.32, 0.38],
+     "at": [0.2, 0.22, 0],
+     "color": "#2f8147",
+     "shape": "dome"
+    },
+    {
+     "size": [0.14, 0.12, 0.14],
+     "at": [-0.2, 0.46, 0.08],
+     "color": "#f27aa0",
+     "shape": "sphere"
+    },
+    {
+     "size": [0.13, 0.12, 0.13],
+     "at": [0.24, 0.5, 0.06],
+     "color": "#ffc93c",
+     "shape": "sphere"
+    }
+   ]
+  },
+  "b": {
+   "type": "prop",
+   "label": "Bangku taman",
+   "base": "floor",
+   "seat": true,
+   "boxes": [
+    {
+     "size": [0.9, 0.08, 0.5],
+     "at": [0, 0.22, 0.02],
+     "color": "#b9814f"
+    },
+    {
+     "size": [0.9, 0.3, 0.08],
+     "at": [0, 0.34, -0.26],
+     "color": "#b9814f"
+    },
+    {
+     "size": [0.08, 0.22, 0.44],
+     "at": [-0.36, 0, 0],
+     "color": "#39424e"
+    },
+    {
+     "size": [0.08, 0.22, 0.44],
+     "at": [0.36, 0, 0],
+     "color": "#39424e"
+    }
+   ]
+  },
+  "U": {
+   "type": "prop",
+   "label": "Meja payung",
+   "base": "floor",
+   "boxes": [
+    {
+     "size": [0.62, 0.05, 0.62],
+     "at": [0, 0.42, 0],
+     "color": "#f3efe6",
+     "shape": "cylinder"
+    },
+    {
+     "size": [0.06, 1.35, 0.06],
+     "at": [0, 0, 0],
+     "color": "#c9ced6",
+     "shape": "cylinder"
+    },
+    {
+     "size": [1, 0.34, 1],
+     "at": [0, 1.3, 0],
+     "color": "#e8684a",
+     "shape": "cone"
+    },
+    {
+     "size": [0.1, 0.1, 0.1],
+     "at": [0.18, 0.47, 0.08],
+     "color": "#f4f1ea",
+     "shape": "cylinder"
+    }
+   ]
+  },
+  "H": {
+   "type": "prop",
+   "label": "Tandon air",
+   "base": "floor",
+   "boxes": [
+    {
+     "size": [0.1, 0.5, 0.1],
+     "at": [-0.28, 0, 0.2],
+     "color": "#39424e"
+    },
+    {
+     "size": [0.1, 0.5, 0.1],
+     "at": [0.28, 0, 0.2],
+     "color": "#39424e"
+    },
+    {
+     "size": [0.1, 0.5, 0.1],
+     "at": [0, 0, -0.25],
+     "color": "#39424e"
+    },
+    {
+     "size": [0.86, 0.7, 0.86],
+     "at": [0, 0.5, 0],
+     "color": "#d8dde3",
+     "shape": "cylinder"
+    },
+    {
+     "size": [0.86, 0.26, 0.86],
+     "at": [0, 1.2, 0],
+     "color": "#aab4bf",
+     "shape": "dome"
+    }
+   ]
+  },
+  "A": {
+   "type": "prop",
+   "label": "Unit AC atap",
+   "base": "floor",
+   "boxes": [
+    {
+     "size": [0.9, 0.42, 0.7],
+     "at": [0, 0, 0],
+     "color": "#d8dde3"
+    },
+    {
+     "size": [0.5, 0.05, 0.5],
+     "at": [0, 0.42, 0],
+     "color": "#39424e",
+     "shape": "cylinder"
+    },
+    {
+     "size": [0.1, 0.06, 0.04],
+     "at": [0.3, 0.26, 0.36],
+     "color": "#3fd16b",
+     "glow": true
+    }
+   ]
+  }
+ },
+ "spots": {
+  "desks": [
+   [3, 11, "up"],
+   [5, 11, "up"],
+   [7, 11, "up"],
+   [9, 11, "up"],
+   [11, 11, "up"],
+   [13, 11, "up"],
+   [3, 15, "up"],
+   [5, 15, "up"],
+   [7, 15, "up"],
+   [9, 15, "up"],
+   [11, 15, "up"],
+   [13, 15, "up"]
+  ],
+  "boss": [
+   [30, 10, "down"]
+  ],
+  "library": [
+   [2, 2, "up"],
+   [4, 2, "up"],
+   [6, 2, "up"],
+   [2, 3, "right"],
+   [5, 3, "left"],
+   [3, 4, "up"],
+   [4, 4, "up"],
+   [7, 4, "down"],
+   [2, 6, "right"]
+  ],
+  "whiteboard": [
+   [11, 2, "up"],
+   [13, 2, "up"],
+   [15, 2, "up"],
+   [12, 3, "up"],
+   [14, 3, "up"]
+  ],
+  "server": [
+   [29, 2, "up"],
+   [31, 2, "up"],
+   [33, 2, "up"],
+   [31, 5, "up"],
+   [34, 5, "up"],
+   [30, 2, "up"],
+   [34, 2, "up"]
+  ],
+  "lounge": [
+   [25, 19, "down", true],
+   [26, 19, "down", true],
+   [27, 19, "down", true],
+   [28, 16, "right", true],
+   [30, 16, "left", true],
+   [22, 20, "down", true],
+   [23, 20, "down", true],
+   [2, 19, "down", true],
+   [3, 19, "down", true],
+   [4, 19, "down", true],
+   [5, 19, "down", true],
+   [25, 21, "right"],
+   [28, 21, "left"]
+  ],
+  "briefing": [
+   [23, 2, "down"],
+   [24, 2, "down", true],
+   [22, 3, "right", true],
+   [25, 3, "left", true],
+   [22, 4, "right", true],
+   [25, 4, "left", true],
+   [23, 5, "up", true],
+   [24, 5, "up", true]
+  ],
+  "visitor": [
+   [29, 12, "up"],
+   [31, 12, "up"]
+  ],
+  "door": [
+   [15, 25, "up"],
+   [16, 25, "up"]
+  ]
+ },
+ "rooms": [
+  {
+   "id": "work",
+   "name": "Ruang kerja",
+   "rect": [1, 8, 18, 16],
+   "area": [0, 0, 35, 25]
+  },
+  {
+   "id": "library",
+   "name": "Perpustakaan",
+   "rect": [1, 1, 8, 6]
+  },
+  {
+   "id": "meeting",
+   "name": "Ruang rapat kaca",
+   "rect": [19, 1, 27, 7]
+  },
+  {
+   "id": "server",
+   "name": "Ruang server",
+   "rect": [29, 1, 34, 6]
+  },
+  {
+   "id": "boss",
+   "name": "Ruang manajer",
+   "rect": [27, 8, 34, 12]
+  },
+  {
+   "id": "lounge",
+   "name": "Lounge",
+   "rect": [1, 18, 9, 24]
+  },
+  {
+   "id": "terrace",
+   "name": "Taman teras",
+   "rect": [21, 14, 34, 24]
+  }
+ ],
+ "zones": {
+  "library": "Perpustakaan",
+  "whiteboard": "Papan tulis",
+  "server": "Ruang server",
+  "lounge": "Lounge & taman",
+  "boss": "Ruang manajer"
+ },
+ "activities": {
+  "arriving": {
+   "zone": "home",
+   "pose": "sit"
+  },
+  "idle": {
+   "zone": "home",
+   "pose": "sit"
+  },
+  "thinking": {
+   "zone": "stay",
+   "pose": "think"
+  },
+  "listening": {
+   "zone": "home",
+   "pose": "phone"
+  },
+  "planning": {
+   "zone": "whiteboard",
+   "pose": "write"
+  },
+  "delegating": {
+   "zone": "target",
+   "pose": "talk",
+   "at": "briefing",
+   "ms": 12000
+  },
+  "coding": {
+   "zone": "home",
+   "pose": "type",
+   "screen": "code"
+  },
+  "reading": {
+   "zone": "home",
+   "pose": "type",
+   "screen": "doc"
+  },
+  "research": {
+   "zone": "library",
+   "pose": "read"
+  },
+  "terminal": {
+   "zone": "server",
+   "pose": "type"
+  },
+  "waiting": {
+   "zone": "stay",
+   "pose": "raise"
+  },
+  "done": {
+   "zone": "lounge",
+   "pose": "coffee"
+  }
+ },
+ "backdrop": {
+  "type": "sky",
+  "color": "#4f93d6",
+  "color2": "#f3dcc4"
+ },
+ "palette": {
+  "bg": "#1b2a3d",
+  "floor": "#b8865a",
+  "floorAlt": "#ad7c52",
+  "floorLine": "#8f6440",
+  "tile": "#d8d5cc",
+  "tileLine": "#c5c1b6",
+  "carpet": "#41707a",
+  "carpetDot": "#4f828c",
+  "carpet2": "#5a6690",
+  "carpet2Dot": "#68749f",
+  "wall": "#e7e2d6",
+  "wallTop": "#f6f3ea",
+  "wallTrim": "#55606e",
+  "baseboard": "#9a978e",
+  "door": "#4a5566",
+  "doormat": "#2f7f86",
+  "desk": "#c99d6b",
+  "deskTop": "#e4c294",
+  "deskEdge": "#4a5260",
+  "bossDesk": "#6b4a34",
+  "bossDeskTop": "#8f6646",
+  "monitor": "#23242c",
+  "screenOff": "#2b3140",
+  "screenOn": "#14202e",
+  "paper": "#f1ede2",
+  "paperLine": "#b9b3a3",
+  "code": ["#7ee787", "#79c0ff", "#ffa657", "#d2a8ff", "#ff7b72"],
+  "keyboard": "#d9d6cf",
+  "chair": "#2f4858",
+  "chairLight": "#48697c",
+  "shelf": "#8a6040",
+  "shelfLight": "#b08359",
+  "books": ["#c0392b", "#2f7fc1", "#2e9d5b", "#e0a12e", "#8e57c1", "#1c9c8a", "#d4652b", "#c94f86"],
+  "server": "#262a35",
+  "serverEdge": "#3a4152",
+  "led": "#3fd16b",
+  "ledAlt": "#f0a13e",
+  "ledOff": "#1b3324",
+  "board": "#f3f3ee",
+  "boardFrame": "#9097a3",
+  "ink": ["#2f6fdd", "#d63a3a", "#2a9d4b"],
+  "pot": "#d97b4a",
+  "potDark": "#a95b35",
+  "leaf": "#3f9b54",
+  "leafDark": "#2b7340",
+  "couch": "#e07a5f",
+  "couchDark": "#b65a45",
+  "coffee": "#2f333b",
+  "coffeeAccent": "#d0453a",
+  "cup": "#f4f1ea",
+  "table": "#d9b382",
+  "tableEdge": "#a67c52",
+  "shadow": "rgba(0,0,0,0.22)"
+ }
+}

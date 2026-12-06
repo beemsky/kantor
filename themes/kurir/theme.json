@@ -1,0 +1,2128 @@
+{
+ "name": "Gudang Kurir",
+ "description": "Depo kurir: gudang rak, pemeriksaan barang dengan timbangan dan konveyor, dok muat dengan truk, deretan motor, meja briefing rute dan pos istirahat.",
+ "ambience": { "style": "warehouse" },
+ "tileSize": 16,
+ "map": [
+  "############################            ",
+  "#KkKk..KkKkKk#=X===X===X==o#            ",
+  "#............#=============#            ",
+  "#............#=============# ########## ",
+  "#.kKkK..kKkKo#=VvvVvvVvvVX=# #BB,,,,,P# ",
+  "#............#=============# #,,,,,,,,# ",
+  "#............#=============# #,,,,,,,,# ",
+  "#.kKkK..kKkK.#==So=S==So===# #,,,,,,,,# ",
+  "#.............=============# #,,,MMM,,# ",
+  "#qq........f..===========qq# #,,,,,,,,# ",
+  "#####..############..####### #C,,,,,,P# ",
+  "#C......WWWW..............P# ####,,#### ",
+  "#..........................#aaaaaaaaaaa ",
+  "#......D.D.D.D.D.D..........aaaaaaaaaaa ",
+  "#.f...................RRR...aaaaaaaaaaa ",
+  "#.o........................#aa;;;;;;;;; ",
+  "#......D.D.D.D.D.D.........#aa;ccccc;C; ",
+  "#..........................#aa;;;;;;;;; ",
+  "#o........................q#aa;;;;;;;;; ",
+  "##.....####......####.....##aa;;TT;;;;; ",
+  " q==========o==============baa;;;;;;;;; ",
+  " abGHbabGHbaaaaaaaaaaaaaaaaaaaP;;;;;;P; ",
+  " aaINaaaINaaaaaaaaaaaaaaaaaaaa;;;;;;;;; ",
+  " aaJjaaaJjaaaamamamaaamamamaaaaaaaaaaaa ",
+  " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ",
+  " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ",
+  " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ",
+  "                   __                   "
+ ],
+ "legend": {
+  " ": {
+   "type": "void"
+  },
+  "#": {
+   "type": "wall"
+  },
+  ".": {
+   "type": "floor",
+   "variant": "tile"
+  },
+  "=": {
+   "type": "floor",
+   "variant": "metal"
+  },
+  ",": {
+   "type": "floor",
+   "variant": "carpet"
+  },
+  ";": {
+   "type": "floor",
+   "variant": "carpet2"
+  },
+  "a": {
+   "type": "floor",
+   "variant": "asphalt"
+  },
+  "_": {
+   "type": "door"
+  },
+  "D": {
+   "type": "desk",
+   "base": "tile"
+  },
+  "M": {
+   "type": "bossdesk",
+   "base": "carpet"
+  },
+  "W": {
+   "type": "whiteboard",
+   "base": "tile"
+  },
+  "B": {
+   "type": "bookshelf",
+   "base": "carpet"
+  },
+  "C": {
+   "type": "coffee",
+   "base": "tile"
+  },
+  "P": {
+   "type": "plant",
+   "base": "tile"
+  },
+  "T": {
+   "type": "table",
+   "base": "carpet2"
+  },
+  "c": {
+   "type": "couch",
+   "base": "carpet2",
+   "seat": true
+  },
+  "K": {
+   "type": "prop",
+   "label": "Rak paket",
+   "base": "tile",
+   "boxes": [
+    {
+     "size": [
+      1,
+      0.05,
+      0.6
+     ],
+     "at": [
+      0,
+      0.05,
+      0
+     ],
+     "color": "rackBeam"
+    },
+    {
+     "size": [
+      1,
+      0.05,
+      0.6
+     ],
+     "at": [
+      0,
+      0.55,
+      0
+     ],
+     "color": "rackBeam"
+    },
+    {
+     "size": [
+      1,
+      0.05,
+      0.6
+     ],
+     "at": [
+      0,
+      1.05,
+      0
+     ],
+     "color": "rackBeam"
+    },
+    {
+     "size": [
+      0.06,
+      1.5,
+      0.06
+     ],
+     "at": [
+      -0.47,
+      0,
+      0.27
+     ],
+     "color": "rack"
+    },
+    {
+     "size": [
+      0.06,
+      1.5,
+      0.06
+     ],
+     "at": [
+      0.47,
+      0,
+      -0.27
+     ],
+     "color": "rack"
+    },
+    {
+     "size": [
+      0.42,
+      0.38,
+      0.46
+     ],
+     "at": [
+      -0.23,
+      0.1,
+      0
+     ],
+     "color": "box1"
+    },
+    {
+     "size": [
+      0.4,
+      0.3,
+      0.44
+     ],
+     "at": [
+      0.23,
+      0.6,
+      0
+     ],
+     "color": "box2"
+    },
+    {
+     "size": [
+      0.46,
+      0.34,
+      0.46
+     ],
+     "at": [
+      0.18,
+      0.1,
+      0
+     ],
+     "color": "box2"
+    },
+    {
+     "size": [
+      0.38,
+      0.36,
+      0.42
+     ],
+     "at": [
+      -0.22,
+      0.6,
+      0
+     ],
+     "color": "box1"
+    },
+    {
+     "size": [
+      0.6,
+      0.26,
+      0.44
+     ],
+     "at": [
+      0,
+      1.1,
+      0
+     ],
+     "color": "box1"
+    }
+   ]
+  },
+  "k": {
+   "type": "prop",
+   "label": "Rak paket",
+   "base": "tile",
+   "boxes": [
+    {
+     "size": [
+      1,
+      0.05,
+      0.6
+     ],
+     "at": [
+      0,
+      0.05,
+      0
+     ],
+     "color": "rackBeam"
+    },
+    {
+     "size": [
+      1,
+      0.05,
+      0.6
+     ],
+     "at": [
+      0,
+      0.55,
+      0
+     ],
+     "color": "rackBeam"
+    },
+    {
+     "size": [
+      1,
+      0.05,
+      0.6
+     ],
+     "at": [
+      0,
+      1.05,
+      0
+     ],
+     "color": "rackBeam"
+    },
+    {
+     "size": [
+      0.06,
+      1.5,
+      0.06
+     ],
+     "at": [
+      -0.47,
+      0,
+      0.27
+     ],
+     "color": "rack"
+    },
+    {
+     "size": [
+      0.06,
+      1.5,
+      0.06
+     ],
+     "at": [
+      0.47,
+      0,
+      -0.27
+     ],
+     "color": "rack"
+    },
+    {
+     "size": [
+      0.42,
+      0.38,
+      0.46
+     ],
+     "at": [
+      -0.23,
+      0.1,
+      0
+     ],
+     "color": "box2"
+    },
+    {
+     "size": [
+      0.4,
+      0.3,
+      0.44
+     ],
+     "at": [
+      0.23,
+      0.6,
+      0
+     ],
+     "color": "box3"
+    },
+    {
+     "size": [
+      0.46,
+      0.34,
+      0.46
+     ],
+     "at": [
+      0.18,
+      0.1,
+      0
+     ],
+     "color": "box3"
+    },
+    {
+     "size": [
+      0.38,
+      0.36,
+      0.42
+     ],
+     "at": [
+      -0.22,
+      0.6,
+      0
+     ],
+     "color": "box2"
+    },
+    {
+     "size": [
+      0.6,
+      0.26,
+      0.44
+     ],
+     "at": [
+      0,
+      1.1,
+      0
+     ],
+     "color": "box2"
+    }
+   ]
+  },
+  "v": {
+   "type": "prop",
+   "label": "Konveyor",
+   "base": "metal",
+   "boxes": [
+    {
+     "size": [
+      0.1,
+      0.28,
+      0.5
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "machineDark"
+    },
+    {
+     "size": [
+      1,
+      0.12,
+      0.62
+     ],
+     "at": [
+      0,
+      0.28,
+      0
+     ],
+     "color": "belt"
+    },
+    {
+     "size": [
+      1,
+      0.02,
+      0.5
+     ],
+     "at": [
+      0,
+      0.4,
+      0
+     ],
+     "color": "beltTop"
+    },
+    {
+     "size": [
+      1,
+      0.1,
+      0.06
+     ],
+     "at": [
+      0,
+      0.36,
+      -0.32
+     ],
+     "color": "machine"
+    },
+    {
+     "size": [
+      1,
+      0.1,
+      0.06
+     ],
+     "at": [
+      0,
+      0.36,
+      0.32
+     ],
+     "color": "machine"
+    }
+   ]
+  },
+  "V": {
+   "type": "prop",
+   "label": "Konveyor",
+   "base": "metal",
+   "boxes": [
+    {
+     "size": [
+      0.1,
+      0.28,
+      0.5
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "machineDark"
+    },
+    {
+     "size": [
+      1,
+      0.12,
+      0.62
+     ],
+     "at": [
+      0,
+      0.28,
+      0
+     ],
+     "color": "belt"
+    },
+    {
+     "size": [
+      1,
+      0.02,
+      0.5
+     ],
+     "at": [
+      0,
+      0.4,
+      0
+     ],
+     "color": "beltTop"
+    },
+    {
+     "size": [
+      1,
+      0.1,
+      0.06
+     ],
+     "at": [
+      0,
+      0.36,
+      -0.32
+     ],
+     "color": "machine"
+    },
+    {
+     "size": [
+      1,
+      0.1,
+      0.06
+     ],
+     "at": [
+      0,
+      0.36,
+      0.32
+     ],
+     "color": "machine"
+    },
+    {
+     "size": [
+      0.4,
+      0.28,
+      0.36
+     ],
+     "at": [
+      0,
+      0.42,
+      0
+     ],
+     "color": "box1"
+    },
+    {
+     "size": [
+      0.08,
+      0.02,
+      0.37
+     ],
+     "at": [
+      0,
+      0.7,
+      0
+     ],
+     "color": "tape"
+    }
+   ]
+  },
+  "X": {
+   "type": "prop",
+   "label": "Mesin sortir",
+   "base": "metal",
+   "boxes": [
+    {
+     "size": [
+      0.9,
+      0.95,
+      0.7
+     ],
+     "at": [
+      0,
+      0,
+      -0.1
+     ],
+     "color": "machine"
+    },
+    {
+     "size": [
+      0.94,
+      0.1,
+      0.74
+     ],
+     "at": [
+      0,
+      0.95,
+      -0.1
+     ],
+     "color": "machineDark"
+    },
+    {
+     "size": [
+      0.5,
+      0.28,
+      0.02
+     ],
+     "at": [
+      0,
+      0.5,
+      0.26
+     ],
+     "color": "screenOn",
+     "glow": true
+    },
+    {
+     "size": [
+      0.34,
+      0.04,
+      0.02
+     ],
+     "at": [
+      0,
+      0.6,
+      0.28
+     ],
+     "color": "led",
+     "glow": true
+    },
+    {
+     "size": [
+      0.14,
+      0.14,
+      0.14
+     ],
+     "at": [
+      0.3,
+      1.05,
+      -0.1
+     ],
+     "color": "warn",
+     "glow": true,
+     "shape": "dome"
+    }
+   ]
+  },
+  "S": {
+   "type": "prop",
+   "label": "Timbangan paket",
+   "base": "metal",
+   "boxes": [
+    {
+     "size": [
+      0.8,
+      0.14,
+      0.7
+     ],
+     "at": [
+      0,
+      0,
+      0.08
+     ],
+     "color": "machineDark"
+    },
+    {
+     "size": [
+      0.7,
+      0.04,
+      0.6
+     ],
+     "at": [
+      0,
+      0.14,
+      0.08
+     ],
+     "color": "steel"
+    },
+    {
+     "size": [
+      0.4,
+      0.28,
+      0.34
+     ],
+     "at": [
+      -0.05,
+      0.18,
+      0.08
+     ],
+     "color": "box1"
+    },
+    {
+     "size": [
+      0.08,
+      0.9,
+      0.08
+     ],
+     "at": [
+      0.34,
+      0,
+      -0.34
+     ],
+     "color": "steel",
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.32,
+      0.22,
+      0.1
+     ],
+     "at": [
+      0.28,
+      0.9,
+      -0.34
+     ],
+     "color": "machine"
+    },
+    {
+     "size": [
+      0.22,
+      0.12,
+      0.02
+     ],
+     "at": [
+      0.28,
+      0.95,
+      -0.28
+     ],
+     "color": "led",
+     "glow": true
+    }
+   ]
+  },
+  "o": {
+   "type": "prop",
+   "label": "Tumpukan paket",
+   "base": "tile",
+   "boxes": [
+    {
+     "size": [
+      0.6,
+      0.42,
+      0.6
+     ],
+     "at": [
+      -0.08,
+      0,
+      0
+     ],
+     "color": "box1"
+    },
+    {
+     "size": [
+      0.46,
+      0.34,
+      0.46
+     ],
+     "at": [
+      0.08,
+      0.42,
+      0.04
+     ],
+     "color": "box2"
+    },
+    {
+     "size": [
+      0.6,
+      0.02,
+      0.12
+     ],
+     "at": [
+      -0.08,
+      0.42,
+      0
+     ],
+     "color": "tape"
+    },
+    {
+     "size": [
+      0.12,
+      0.02,
+      0.46
+     ],
+     "at": [
+      0.08,
+      0.76,
+      0.04
+     ],
+     "color": "tape"
+    }
+   ]
+  },
+  "q": {
+   "type": "prop",
+   "label": "Palet paket",
+   "base": "tile",
+   "boxes": [
+    {
+     "size": [
+      0.94,
+      0.06,
+      0.94
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "pallet"
+    },
+    {
+     "size": [
+      0.9,
+      0.06,
+      0.2
+     ],
+     "at": [
+      0,
+      0.06,
+      -0.3
+     ],
+     "color": "pallet"
+    },
+    {
+     "size": [
+      0.9,
+      0.06,
+      0.2
+     ],
+     "at": [
+      0,
+      0.06,
+      0.3
+     ],
+     "color": "pallet"
+    },
+    {
+     "size": [
+      0.42,
+      0.36,
+      0.8
+     ],
+     "at": [
+      -0.23,
+      0.12,
+      0
+     ],
+     "color": "box3"
+    },
+    {
+     "size": [
+      0.42,
+      0.28,
+      0.4
+     ],
+     "at": [
+      0.23,
+      0.12,
+      -0.2
+     ],
+     "color": "box1"
+    },
+    {
+     "size": [
+      0.42,
+      0.42,
+      0.36
+     ],
+     "at": [
+      0.23,
+      0.12,
+      0.22
+     ],
+     "color": "box2"
+    }
+   ]
+  },
+  "f": {
+   "type": "prop",
+   "label": "Troli barang",
+   "base": "tile",
+   "boxes": [
+    {
+     "size": [
+      0.6,
+      0.08,
+      0.5
+     ],
+     "at": [
+      0,
+      0.12,
+      0.1
+     ],
+     "color": "vanStripe"
+    },
+    {
+     "size": [
+      0.06,
+      0.85,
+      0.06
+     ],
+     "at": [
+      -0.26,
+      0.12,
+      -0.18
+     ],
+     "color": "steel"
+    },
+    {
+     "size": [
+      0.06,
+      0.85,
+      0.06
+     ],
+     "at": [
+      0.26,
+      0.12,
+      -0.18
+     ],
+     "color": "steel"
+    },
+    {
+     "size": [
+      0.58,
+      0.06,
+      0.06
+     ],
+     "at": [
+      0,
+      0.93,
+      -0.18
+     ],
+     "color": "steel"
+    },
+    {
+     "size": [
+      0.64,
+      0.14,
+      0.14
+     ],
+     "at": [
+      0,
+      0,
+      0.1
+     ],
+     "color": "tire",
+     "shape": "cylinder",
+     "axis": "x"
+    },
+    {
+     "size": [
+      0.44,
+      0.34,
+      0.36
+     ],
+     "at": [
+      0,
+      0.2,
+      0.12
+     ],
+     "color": "box1"
+    }
+   ]
+  },
+  "R": {
+   "type": "prop",
+   "label": "Meja briefing rute",
+   "base": "tile",
+   "boxes": [
+    {
+     "size": [
+      0.1,
+      0.55,
+      0.6
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "tableEdge"
+    },
+    {
+     "size": [
+      1,
+      0.08,
+      0.9
+     ],
+     "at": [
+      0,
+      0.55,
+      0
+     ],
+     "color": "table"
+    },
+    {
+     "size": [
+      1,
+      0.015,
+      0.72
+     ],
+     "at": [
+      0,
+      0.63,
+      0
+     ],
+     "color": "paper"
+    },
+    {
+     "size": [
+      0.8,
+      0.01,
+      0.06
+     ],
+     "at": [
+      0,
+      0.645,
+      -0.1
+     ],
+     "color": "vanStripe"
+    },
+    {
+     "size": [
+      0.06,
+      0.01,
+      0.5
+     ],
+     "at": [
+      0.2,
+      0.645,
+      0.05
+     ],
+     "color": "glass"
+    },
+    {
+     "size": [
+      0.1,
+      0.18,
+      0.1
+     ],
+     "at": [
+      -0.2,
+      0.645,
+      0.18
+     ],
+     "color": "warn",
+     "shape": "cone"
+    }
+   ]
+  },
+  "b": {
+   "type": "prop",
+   "label": "Kerucut pembatas",
+   "base": "asphalt",
+   "boxes": [
+    {
+     "size": [
+      0.42,
+      0.06,
+      0.42
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "tire"
+    },
+    {
+     "size": [
+      0.32,
+      0.55,
+      0.32
+     ],
+     "at": [
+      0,
+      0.06,
+      0
+     ],
+     "color": "warn",
+     "shape": "cone"
+    },
+    {
+     "size": [
+      0.2,
+      0.07,
+      0.2
+     ],
+     "at": [
+      0,
+      0.24,
+      0
+     ],
+     "color": "van",
+     "shape": "cylinder"
+    }
+   ]
+  },
+  "m": {
+   "type": "prop",
+   "label": "Motor kurir",
+   "base": "asphalt",
+   "boxes": [
+    {
+     "size": [
+      0.12,
+      0.34,
+      0.34
+     ],
+     "at": [
+      0,
+      0,
+      -0.28
+     ],
+     "color": "tire",
+     "shape": "cylinder",
+     "axis": "x"
+    },
+    {
+     "size": [
+      0.12,
+      0.34,
+      0.34
+     ],
+     "at": [
+      0,
+      0,
+      0.3
+     ],
+     "color": "tire",
+     "shape": "cylinder",
+     "axis": "x"
+    },
+    {
+     "size": [
+      0.24,
+      0.22,
+      0.52
+     ],
+     "at": [
+      0,
+      0.18,
+      0
+     ],
+     "color": "vanStripe"
+    },
+    {
+     "size": [
+      0.2,
+      0.08,
+      0.34
+     ],
+     "at": [
+      0,
+      0.4,
+      -0.08
+     ],
+     "color": "tire"
+    },
+    {
+     "size": [
+      0.1,
+      0.4,
+      0.1
+     ],
+     "at": [
+      0,
+      0.26,
+      0.26
+     ],
+     "color": "steel"
+    },
+    {
+     "size": [
+      0.52,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0,
+      0.66,
+      0.24
+     ],
+     "color": "tire"
+    },
+    {
+     "size": [
+      0.14,
+      0.12,
+      0.08
+     ],
+     "at": [
+      0,
+      0.52,
+      0.34
+     ],
+     "color": "lamp",
+     "glow": true
+    },
+    {
+     "size": [
+      0.46,
+      0.36,
+      0.34
+     ],
+     "at": [
+      0,
+      0.48,
+      -0.31
+     ],
+     "color": "machine"
+    }
+   ]
+  },
+  "G": {
+   "type": "prop",
+   "label": "Truk kurir",
+   "base": "asphalt",
+   "boxes": [
+    {
+     "size": [
+      0.94,
+      1.1,
+      1
+     ],
+     "at": [
+      0.03,
+      0.3,
+      0
+     ],
+     "color": "van"
+    },
+    {
+     "size": [
+      0.03,
+      0.16,
+      1
+     ],
+     "at": [
+      -0.46,
+      0.75,
+      0
+     ],
+     "color": "vanStripe"
+    },
+    {
+     "size": [
+      0.03,
+      0.95,
+      0.03
+     ],
+     "at": [
+      0.46,
+      0.36,
+      -0.49
+     ],
+     "color": "machineDark"
+    },
+    {
+     "size": [
+      0.16,
+      0.1,
+      0.03
+     ],
+     "at": [
+      -0.3,
+      0.36,
+      -0.49
+     ],
+     "color": "warn",
+     "glow": true
+    },
+    {
+     "size": [
+      0.18,
+      0.42,
+      0.42
+     ],
+     "at": [
+      -0.36,
+      0,
+      0
+     ],
+     "color": "tire",
+     "shape": "cylinder",
+     "axis": "x"
+    }
+   ]
+  },
+  "H": {
+   "type": "prop",
+   "label": "Truk kurir",
+   "base": "asphalt",
+   "boxes": [
+    {
+     "size": [
+      0.94,
+      1.1,
+      1
+     ],
+     "at": [
+      -0.03,
+      0.3,
+      0
+     ],
+     "color": "van"
+    },
+    {
+     "size": [
+      0.03,
+      0.16,
+      1
+     ],
+     "at": [
+      0.46,
+      0.75,
+      0
+     ],
+     "color": "vanStripe"
+    },
+    {
+     "size": [
+      0.03,
+      0.95,
+      0.03
+     ],
+     "at": [
+      -0.46,
+      0.36,
+      -0.49
+     ],
+     "color": "machineDark"
+    },
+    {
+     "size": [
+      0.16,
+      0.1,
+      0.03
+     ],
+     "at": [
+      0.3,
+      0.36,
+      -0.49
+     ],
+     "color": "warn",
+     "glow": true
+    },
+    {
+     "size": [
+      0.18,
+      0.42,
+      0.42
+     ],
+     "at": [
+      0.36,
+      0,
+      0
+     ],
+     "color": "tire",
+     "shape": "cylinder",
+     "axis": "x"
+    }
+   ]
+  },
+  "I": {
+   "type": "prop",
+   "label": "Truk kurir",
+   "base": "asphalt",
+   "boxes": [
+    {
+     "size": [
+      0.94,
+      1.1,
+      1
+     ],
+     "at": [
+      0.03,
+      0.3,
+      0
+     ],
+     "color": "van"
+    },
+    {
+     "size": [
+      0.03,
+      0.16,
+      1
+     ],
+     "at": [
+      -0.46,
+      0.75,
+      0
+     ],
+     "color": "vanStripe"
+    }
+   ]
+  },
+  "N": {
+   "type": "prop",
+   "label": "Truk kurir",
+   "base": "asphalt",
+   "boxes": [
+    {
+     "size": [
+      0.94,
+      1.1,
+      1
+     ],
+     "at": [
+      -0.03,
+      0.3,
+      0
+     ],
+     "color": "van"
+    },
+    {
+     "size": [
+      0.03,
+      0.16,
+      1
+     ],
+     "at": [
+      0.46,
+      0.75,
+      0
+     ],
+     "color": "vanStripe"
+    }
+   ]
+  },
+  "J": {
+   "type": "prop",
+   "label": "Truk kurir",
+   "base": "asphalt",
+   "boxes": [
+    {
+     "size": [
+      0.94,
+      0.5,
+      0.8
+     ],
+     "at": [
+      0.03,
+      0.28,
+      -0.06
+     ],
+     "color": "vanStripe"
+    },
+    {
+     "size": [
+      0.9,
+      0.4,
+      0.62
+     ],
+     "at": [
+      0.05,
+      0.78,
+      -0.14
+     ],
+     "color": "van"
+    },
+    {
+     "size": [
+      0.78,
+      0.3,
+      0.03
+     ],
+     "at": [
+      0.09,
+      0.84,
+      0.18
+     ],
+     "color": "glass"
+    },
+    {
+     "size": [
+      0.2,
+      0.12,
+      0.03
+     ],
+     "at": [
+      -0.26,
+      0.42,
+      0.35
+     ],
+     "color": "lamp",
+     "glow": true
+    },
+    {
+     "size": [
+      0.94,
+      0.14,
+      0.1
+     ],
+     "at": [
+      0.03,
+      0.2,
+      0.36
+     ],
+     "color": "tire"
+    },
+    {
+     "size": [
+      0.18,
+      0.42,
+      0.42
+     ],
+     "at": [
+      -0.36,
+      0,
+      0
+     ],
+     "color": "tire",
+     "shape": "cylinder",
+     "axis": "x"
+    }
+   ]
+  },
+  "j": {
+   "type": "prop",
+   "label": "Truk kurir",
+   "base": "asphalt",
+   "boxes": [
+    {
+     "size": [
+      0.94,
+      0.5,
+      0.8
+     ],
+     "at": [
+      -0.03,
+      0.28,
+      -0.06
+     ],
+     "color": "vanStripe"
+    },
+    {
+     "size": [
+      0.9,
+      0.4,
+      0.62
+     ],
+     "at": [
+      -0.05,
+      0.78,
+      -0.14
+     ],
+     "color": "van"
+    },
+    {
+     "size": [
+      0.78,
+      0.3,
+      0.03
+     ],
+     "at": [
+      -0.09,
+      0.84,
+      0.18
+     ],
+     "color": "glass"
+    },
+    {
+     "size": [
+      0.2,
+      0.12,
+      0.03
+     ],
+     "at": [
+      0.26,
+      0.42,
+      0.35
+     ],
+     "color": "lamp",
+     "glow": true
+    },
+    {
+     "size": [
+      0.94,
+      0.14,
+      0.1
+     ],
+     "at": [
+      -0.03,
+      0.2,
+      0.36
+     ],
+     "color": "tire"
+    },
+    {
+     "size": [
+      0.18,
+      0.42,
+      0.42
+     ],
+     "at": [
+      0.36,
+      0,
+      0
+     ],
+     "color": "tire",
+     "shape": "cylinder",
+     "axis": "x"
+    }
+   ]
+  }
+ },
+ "spots": {
+  "desks": [
+   [
+    7,
+    14,
+    "up"
+   ],
+   [
+    9,
+    14,
+    "up"
+   ],
+   [
+    11,
+    14,
+    "up"
+   ],
+   [
+    13,
+    14,
+    "up"
+   ],
+   [
+    15,
+    14,
+    "up"
+   ],
+   [
+    17,
+    14,
+    "up"
+   ],
+   [
+    7,
+    17,
+    "up"
+   ],
+   [
+    9,
+    17,
+    "up"
+   ],
+   [
+    11,
+    17,
+    "up"
+   ],
+   [
+    13,
+    17,
+    "up"
+   ],
+   [
+    15,
+    17,
+    "up"
+   ],
+   [
+    17,
+    17,
+    "up"
+   ]
+  ],
+  "boss": [
+   [
+    34,
+    7,
+    "down"
+   ]
+  ],
+  "library": [
+   [
+    2,
+    2,
+    "up"
+   ],
+   [
+    4,
+    2,
+    "up"
+   ],
+   [
+    8,
+    2,
+    "up"
+   ],
+   [
+    10,
+    2,
+    "up"
+   ],
+   [
+    3,
+    5,
+    "up"
+   ],
+   [
+    5,
+    5,
+    "up"
+   ],
+   [
+    9,
+    5,
+    "up"
+   ],
+   [
+    11,
+    5,
+    "up"
+   ]
+  ],
+  "whiteboard": [
+   [
+    8,
+    12,
+    "up"
+   ],
+   [
+    9,
+    12,
+    "up"
+   ],
+   [
+    10,
+    12,
+    "up"
+   ],
+   [
+    11,
+    12,
+    "up"
+   ]
+  ],
+  "server": [
+   [
+    15,
+    2,
+    "up"
+   ],
+   [
+    19,
+    2,
+    "up"
+   ],
+   [
+    23,
+    2,
+    "up"
+   ],
+   [
+    16,
+    8,
+    "up"
+   ],
+   [
+    19,
+    8,
+    "up"
+   ],
+   [
+    22,
+    8,
+    "up"
+   ],
+   [
+    25,
+    5,
+    "up"
+   ]
+  ],
+  "lounge": [
+   [
+    31,
+    16,
+    "down",
+    true
+   ],
+   [
+    32,
+    16,
+    "down",
+    true
+   ],
+   [
+    33,
+    16,
+    "down",
+    true
+   ],
+   [
+    34,
+    16,
+    "down",
+    true
+   ],
+   [
+    35,
+    16,
+    "down",
+    true
+   ],
+   [
+    31,
+    19,
+    "right"
+   ],
+   [
+    34,
+    19,
+    "left"
+   ],
+   [
+    32,
+    20,
+    "up"
+   ],
+   [
+    36,
+    17,
+    "right"
+   ]
+  ],
+  "briefing": [
+   [
+    23,
+    13,
+    "down"
+   ],
+   [
+    21,
+    14,
+    "right"
+   ],
+   [
+    25,
+    14,
+    "left"
+   ],
+   [
+    22,
+    15,
+    "up"
+   ],
+   [
+    23,
+    15,
+    "up"
+   ],
+   [
+    24,
+    15,
+    "up"
+   ]
+  ],
+  "door": [
+   [
+    19,
+    27,
+    "up"
+   ],
+   [
+    20,
+    27,
+    "up"
+   ]
+  ]
+ },
+ "rooms": [
+  {
+   "id": "packing",
+   "name": "Area packing",
+   "rect": [
+    1,
+    10,
+    26,
+    19
+   ],
+   "area": [
+    0,
+    0,
+    39,
+    27
+   ]
+  },
+  {
+   "id": "racks",
+   "name": "Gudang rak",
+   "rect": [
+    0,
+    0,
+    13,
+    10
+   ]
+  },
+  {
+   "id": "sort",
+   "name": "Pemeriksaan barang",
+   "rect": [
+    13,
+    0,
+    27,
+    10
+   ]
+  },
+  {
+   "id": "route",
+   "name": "Briefing rute",
+   "rect": [
+    20,
+    12,
+    26,
+    16
+   ]
+  },
+  {
+   "id": "dock",
+   "name": "Dok muat",
+   "rect": [
+    1,
+    20,
+    12,
+    25
+   ]
+  },
+  {
+   "id": "motor",
+   "name": "Parkir motor",
+   "rect": [
+    13,
+    21,
+    27,
+    26
+   ]
+  },
+  {
+   "id": "boss",
+   "name": "Pos supervisor",
+   "rect": [
+    29,
+    3,
+    38,
+    11
+   ]
+  },
+  {
+   "id": "rest",
+   "name": "Pos istirahat",
+   "rect": [
+    30,
+    15,
+    38,
+    22
+   ]
+  }
+ ],
+ "zones": {
+  "library": "Gudang rak",
+  "whiteboard": "Papan rute",
+  "server": "Pemeriksaan barang",
+  "lounge": "Pos istirahat",
+  "boss": "Pos supervisor"
+ },
+ "activities": {
+  "arriving": {
+   "zone": "home",
+   "pose": "sit"
+  },
+  "idle": {
+   "zone": "home",
+   "pose": "sit"
+  },
+  "thinking": {
+   "zone": "stay",
+   "pose": "think"
+  },
+  "listening": {
+   "zone": "home",
+   "pose": "phone"
+  },
+  "planning": {
+   "zone": "whiteboard",
+   "pose": "write"
+  },
+  "delegating": {
+   "zone": "target",
+   "pose": "talk",
+   "at": "briefing",
+   "ms": 12000
+  },
+  "coding": {
+   "zone": "home",
+   "pose": "type",
+   "screen": "code"
+  },
+  "reading": {
+   "zone": "home",
+   "pose": "type",
+   "screen": "doc"
+  },
+  "research": {
+   "zone": "library",
+   "pose": "read"
+  },
+  "terminal": {
+   "zone": "server",
+   "pose": "type"
+  },
+  "waiting": {
+   "zone": "stay",
+   "pose": "raise"
+  },
+  "done": {
+   "zone": "lounge",
+   "pose": "coffee"
+  }
+ },
+ "characters": {
+  "shirts": {
+   "boss": "#3d4f6b",
+   "generic": "#e0b23a"
+  },
+  "pants": [
+   "#2e3440",
+   "#3b4252",
+   "#4a3f35"
+  ],
+  "outfit": "courier",
+  "headgear": {
+   "boss": "cap"
+  },
+  "bag": "#e0782f"
+ },
+ "backdrop": {
+  "type": "terrain",
+  "color": "#6d7266",
+  "color2": "#7d8274",
+  "sky": "#a9c8e0",
+  "scatter": "trees"
+ },
+ "structures": [
+  {
+   "type": "tent",
+   "rect": [
+    30,
+    15,
+    38,
+    21
+   ],
+   "axis": "x",
+   "height": 2.4,
+   "roof": 0.08
+  }
+ ],
+ "palette": {
+  "bg": "#14161a",
+  "floor": "#8f949b",
+  "floorAlt": "#8a8f96",
+  "floorLine": "#7b8087",
+  "tile": "#8b8f94",
+  "tileLine": "#7b7f85",
+  "carpet": "#3f6b4e",
+  "carpetDot": "#4b7a5a",
+  "carpet2": "#6a5a48",
+  "carpet2Dot": "#776652",
+  "wall": "#4d535c",
+  "wallTop": "#e0b23a",
+  "wallTrim": "#2b2f35",
+  "baseboard": "#e0b23a",
+  "door": "#5a6068",
+  "doormat": "#e0b23a",
+  "desk": "#6b5134",
+  "deskTop": "#b88d5a",
+  "deskEdge": "#57412a",
+  "bossDesk": "#3e4550",
+  "bossDeskTop": "#5b6470",
+  "monitor": "#1f2228",
+  "screenOff": "#2a313b",
+  "screenOn": "#10202a",
+  "paper": "#efe9da",
+  "paperLine": "#b0a890",
+  "code": [
+   "#ffd34d",
+   "#7ee787",
+   "#79c0ff",
+   "#ff9e64"
+  ],
+  "keyboard": "#cfd2d6",
+  "chair": "#2e3440",
+  "chairLight": "#434c5e",
+  "shelf": "#3d4f6b",
+  "shelfLight": "#4d6385",
+  "books": [
+   "#c8925a",
+   "#a8743f",
+   "#d9a86c",
+   "#b58248",
+   "#e0b98a"
+  ],
+  "server": "#2c3138",
+  "serverEdge": "#424a55",
+  "led": "#7ee787",
+  "ledAlt": "#ffb347",
+  "ledOff": "#23302a",
+  "board": "#f2efe6",
+  "boardFrame": "#3d4f6b",
+  "ink": [
+   "#d64545",
+   "#2f6fdd",
+   "#2a9d4b"
+  ],
+  "pot": "#5a6068",
+  "potDark": "#454a52",
+  "leaf": "#4f9a5c",
+  "leafDark": "#357a44",
+  "couch": "#6a7f5a",
+  "couchDark": "#506246",
+  "coffee": "#2e3238",
+  "coffeeAccent": "#e0b23a",
+  "cup": "#f4f1ea",
+  "table": "#9c7448",
+  "tableEdge": "#7a5a36",
+  "shadow": "rgba(0,0,0,0.25)",
+  "rack": "#2f5f9e",
+  "box1": "#c8925a",
+  "box2": "#a8743f",
+  "tape": "#e8d9b0",
+  "belt": "#3a3f47",
+  "beltTop": "#1d2024",
+  "machine": "#e0b23a",
+  "machineDark": "#b88f2a",
+  "warn": "#ff6b3d",
+  "van": "#e8e8e8",
+  "vanStripe": "#d64545",
+  "tire": "#1c1c1c",
+  "glass": "#7fb2d9",
+  "metal": "#6f7780",
+  "metalLine": "#93896a",
+  "asphalt": "#3b3e44",
+  "asphaltLine": "#565a62",
+  "canvas": "#d9822b",
+  "canvasTrim": "#3d4f6b",
+  "rackBeam": "#e0782f",
+  "box3": "#d9a86c",
+  "pallet": "#8a6a42",
+  "steel": "#b8bec6",
+  "lamp": "#fff2b0"
+ }
+}

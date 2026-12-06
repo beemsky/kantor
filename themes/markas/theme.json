@@ -1,0 +1,2496 @@
+{
+ "name": "Markas Komando",
+ "description": "Perkemahan militer: tenda komando, arsip intel dan radio, meja peta pengarahan, gudang senjata, dan barak dengan api unggun.",
+ "ambience": { "style": "military" },
+ "tileSize": 16,
+ "map": [
+  "                                        ",
+  "   ........   ............  .........   ",
+  "  .[BBBBBB].Y.[F;;WWWW;;F]...[SSSSSS].  ",
+  " ..[,,,,,,]...[x;;;;;;;;C]...[,,,,,,]A. ",
+  " ..[,,TT,,]...[;;;;;;;;;;]...[,,,,,,].. ",
+  " ..[x,,,,x]...[;;;MMM;;;;]...[R,,,,R].. ",
+  " ..[,,,,,,]...[;;;;;;;;;;]...[,,,,,,].. ",
+  " ..,,,,,,,,...;;;;;;;;;;;;...,,,,,,,,.. ",
+  " .Y.................................... ",
+  " ....::::::::::::::::::::::::::::::.... ",
+  " .[GGGGGG]..::::::::::::::::........... ",
+  " .[::::::]..::::::mnop::::::...hH..hH.. ",
+  " .[::::::]..::::::qrst::::::..........b ",
+  " .[xx::GG]..::::::::::::::::..........b ",
+  " .[::::::]..::::::::::::::::...JjV....b ",
+  " .::::::::..::::::::::::::::........... ",
+  " .................::::......:::::::uu:. ",
+  " .[,,,,,,].[::::::::::::::::]::::::x::. ",
+  " .[k,k,k,].[D:D:D:::::D:D:D:]::JjV::::. ",
+  " .[,,,,,,].[::::::::::::::::]:::::::::. ",
+  " .[k,,,k,].[::::::::::::::::]:::::::::. ",
+  " .[,,,,,,].[D:D:D:::::D:D:D:]:::::::::. ",
+  " .,,,,,,,,.[::::::::::::::::]::::::::Y. ",
+  " ..........:::::::::::::::::::::::::::. ",
+  " ..l.f.l..........::::......::::::::::. ",
+  "  ................::::................  ",
+  "   .bbbbb.....bbbbF::Ebbbb.....bbbbb.   ",
+  "                   __                   "
+ ],
+ "legend": {
+  " ": {
+   "type": "void"
+  },
+  ".": {
+   "type": "floor",
+   "variant": "grass"
+  },
+  ":": {
+   "type": "floor",
+   "variant": "dirt"
+  },
+  ",": {
+   "type": "floor",
+   "variant": "carpet"
+  },
+  ";": {
+   "type": "floor",
+   "variant": "carpet2"
+  },
+  "_": {
+   "type": "door"
+  },
+  "D": {
+   "type": "desk"
+  },
+  "M": {
+   "type": "bossdesk"
+  },
+  "B": {
+   "type": "bookshelf"
+  },
+  "W": {
+   "type": "whiteboard"
+  },
+  "S": {
+   "type": "server"
+  },
+  "C": {
+   "type": "coffee"
+  },
+  "T": {
+   "type": "table"
+  },
+  "[": {
+   "type": "prop",
+   "label": "Dinding tenda",
+   "boxes": [
+    {
+     "size": [
+      0.1,
+      0.85,
+      1
+     ],
+     "at": [
+      -0.45,
+      0,
+      0
+     ],
+     "color": "canvas"
+    },
+    {
+     "size": [
+      0.14,
+      0.06,
+      1
+     ],
+     "at": [
+      -0.43,
+      0.85,
+      0
+     ],
+     "color": "canvasTrim"
+    }
+   ]
+  },
+  "]": {
+   "type": "prop",
+   "label": "Dinding tenda",
+   "boxes": [
+    {
+     "size": [
+      0.1,
+      0.85,
+      1
+     ],
+     "at": [
+      0.45,
+      0,
+      0
+     ],
+     "color": "canvas"
+    },
+    {
+     "size": [
+      0.14,
+      0.06,
+      1
+     ],
+     "at": [
+      0.43,
+      0.85,
+      0
+     ],
+     "color": "canvasTrim"
+    }
+   ]
+  },
+  "m": {
+   "type": "prop",
+   "label": "Meja peta taktis",
+   "boxes": [
+    {
+     "size": [
+      0.08,
+      0.44,
+      0.08
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "tableEdge"
+    },
+    {
+     "size": [
+      1,
+      0.06,
+      1
+     ],
+     "at": [
+      0,
+      0.44,
+      0
+     ],
+     "color": "table"
+    },
+    {
+     "size": [
+      1,
+      0.015,
+      1
+     ],
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "color": "mapTop"
+    },
+    {
+     "size": [
+      0.2,
+      0.012,
+      0.7
+     ],
+     "at": [
+      -0.15,
+      0.515,
+      0.15
+     ],
+     "color": "mapWater"
+    },
+    {
+     "size": [
+      0.09,
+      0.16,
+      0.09
+     ],
+     "at": [
+      0.2,
+      0.515,
+      -0.2
+     ],
+     "color": "mapBlue",
+     "shape": "cone"
+    }
+   ]
+  },
+  "n": {
+   "type": "prop",
+   "label": "Meja peta taktis",
+   "boxes": [
+    {
+     "size": [
+      0.08,
+      0.44,
+      0.08
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "tableEdge"
+    },
+    {
+     "size": [
+      1,
+      0.06,
+      1
+     ],
+     "at": [
+      0,
+      0.44,
+      0
+     ],
+     "color": "table"
+    },
+    {
+     "size": [
+      1,
+      0.015,
+      1
+     ],
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "color": "mapTop"
+    },
+    {
+     "size": [
+      1,
+      0.012,
+      0.16
+     ],
+     "at": [
+      0,
+      0.515,
+      0.3
+     ],
+     "color": "mapWater"
+    },
+    {
+     "size": [
+      0.09,
+      0.16,
+      0.09
+     ],
+     "at": [
+      -0.15,
+      0.515,
+      -0.15
+     ],
+     "color": "mapBlue",
+     "shape": "cone"
+    }
+   ]
+  },
+  "o": {
+   "type": "prop",
+   "label": "Meja peta taktis",
+   "boxes": [
+    {
+     "size": [
+      0.08,
+      0.44,
+      0.08
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "tableEdge"
+    },
+    {
+     "size": [
+      1,
+      0.06,
+      1
+     ],
+     "at": [
+      0,
+      0.44,
+      0
+     ],
+     "color": "table"
+    },
+    {
+     "size": [
+      1,
+      0.015,
+      1
+     ],
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "color": "mapTop"
+    },
+    {
+     "size": [
+      0.6,
+      0.012,
+      0.16
+     ],
+     "at": [
+      -0.2,
+      0.515,
+      0.2
+     ],
+     "color": "mapWater"
+    },
+    {
+     "size": [
+      0.09,
+      0.16,
+      0.09
+     ],
+     "at": [
+      0.2,
+      0.515,
+      -0.2
+     ],
+     "color": "mapRed",
+     "shape": "cone"
+    }
+   ]
+  },
+  "p": {
+   "type": "prop",
+   "label": "Meja peta taktis",
+   "boxes": [
+    {
+     "size": [
+      0.08,
+      0.44,
+      0.08
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "tableEdge"
+    },
+    {
+     "size": [
+      1,
+      0.06,
+      1
+     ],
+     "at": [
+      0,
+      0.44,
+      0
+     ],
+     "color": "table"
+    },
+    {
+     "size": [
+      1,
+      0.015,
+      1
+     ],
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "color": "mapTop"
+    },
+    {
+     "size": [
+      0.09,
+      0.16,
+      0.09
+     ],
+     "at": [
+      0,
+      0.515,
+      0
+     ],
+     "color": "mapRed",
+     "shape": "cone"
+    },
+    {
+     "size": [
+      0.4,
+      0.014,
+      0.3
+     ],
+     "at": [
+      0,
+      0.515,
+      0.25
+     ],
+     "color": "mapForest"
+    }
+   ]
+  },
+  "q": {
+   "type": "prop",
+   "label": "Meja peta taktis",
+   "boxes": [
+    {
+     "size": [
+      0.08,
+      0.44,
+      0.08
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "tableEdge"
+    },
+    {
+     "size": [
+      1,
+      0.06,
+      1
+     ],
+     "at": [
+      0,
+      0.44,
+      0
+     ],
+     "color": "table"
+    },
+    {
+     "size": [
+      1,
+      0.015,
+      1
+     ],
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "color": "mapTop"
+    },
+    {
+     "size": [
+      0.5,
+      0.014,
+      0.4
+     ],
+     "at": [
+      0,
+      0.515,
+      -0.1
+     ],
+     "color": "mapForest"
+    },
+    {
+     "size": [
+      0.09,
+      0.16,
+      0.09
+     ],
+     "at": [
+      0.1,
+      0.515,
+      0.2
+     ],
+     "color": "mapBlue",
+     "shape": "cone"
+    }
+   ]
+  },
+  "r": {
+   "type": "prop",
+   "label": "Meja peta taktis",
+   "boxes": [
+    {
+     "size": [
+      0.08,
+      0.44,
+      0.08
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "tableEdge"
+    },
+    {
+     "size": [
+      1,
+      0.06,
+      1
+     ],
+     "at": [
+      0,
+      0.44,
+      0
+     ],
+     "color": "table"
+    },
+    {
+     "size": [
+      1,
+      0.015,
+      1
+     ],
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "color": "mapTop"
+    },
+    {
+     "size": [
+      0.7,
+      0.02,
+      0.04
+     ],
+     "at": [
+      0,
+      0.515,
+      0
+     ],
+     "color": "mapRed"
+    }
+   ]
+  },
+  "s": {
+   "type": "prop",
+   "label": "Meja peta taktis",
+   "boxes": [
+    {
+     "size": [
+      0.08,
+      0.44,
+      0.08
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "tableEdge"
+    },
+    {
+     "size": [
+      1,
+      0.06,
+      1
+     ],
+     "at": [
+      0,
+      0.44,
+      0
+     ],
+     "color": "table"
+    },
+    {
+     "size": [
+      1,
+      0.015,
+      1
+     ],
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "color": "mapTop"
+    },
+    {
+     "size": [
+      0.6,
+      0.02,
+      0.04
+     ],
+     "at": [
+      -0.1,
+      0.515,
+      0
+     ],
+     "color": "mapRed"
+    },
+    {
+     "size": [
+      0.09,
+      0.16,
+      0.09
+     ],
+     "at": [
+      0.3,
+      0.515,
+      0
+     ],
+     "color": "mapRed",
+     "shape": "cone"
+    }
+   ]
+  },
+  "t": {
+   "type": "prop",
+   "label": "Meja peta taktis",
+   "boxes": [
+    {
+     "size": [
+      0.08,
+      0.44,
+      0.08
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "tableEdge"
+    },
+    {
+     "size": [
+      1,
+      0.06,
+      1
+     ],
+     "at": [
+      0,
+      0.44,
+      0
+     ],
+     "color": "table"
+    },
+    {
+     "size": [
+      1,
+      0.015,
+      1
+     ],
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "color": "mapTop"
+    },
+    {
+     "size": [
+      0.3,
+      0.012,
+      0.5
+     ],
+     "at": [
+      0.1,
+      0.515,
+      -0.1
+     ],
+     "color": "mapWater"
+    },
+    {
+     "size": [
+      0.2,
+      0.06,
+      0.14
+     ],
+     "at": [
+      0.1,
+      0.515,
+      0.25
+     ],
+     "color": "radio"
+    }
+   ]
+  },
+  "k": {
+   "type": "prop",
+   "label": "Velbed",
+   "seat": true,
+   "boxes": [
+    {
+     "size": [
+      0.8,
+      0.06,
+      0.92
+     ],
+     "at": [
+      0,
+      0.2,
+      0
+     ],
+     "color": "cot"
+    },
+    {
+     "size": [
+      0.6,
+      0.1,
+      0.22
+     ],
+     "at": [
+      0,
+      0.26,
+      -0.33
+     ],
+     "color": "paper"
+    },
+    {
+     "size": [
+      0.84,
+      0.2,
+      0.06
+     ],
+     "at": [
+      0,
+      0,
+      -0.43
+     ],
+     "color": "pole"
+    },
+    {
+     "size": [
+      0.84,
+      0.2,
+      0.06
+     ],
+     "at": [
+      0,
+      0,
+      0.43
+     ],
+     "color": "pole"
+    }
+   ]
+  },
+  "l": {
+   "type": "prop",
+   "label": "Batang kayu",
+   "seat": true,
+   "boxes": [
+    {
+     "size": [
+      0.92,
+      0.3,
+      0.34
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "wood",
+     "shape": "cylinder",
+     "axis": "x"
+    }
+   ]
+  },
+  "f": {
+   "type": "prop",
+   "label": "Api unggun",
+   "boxes": [
+    {
+     "size": [
+      0.8,
+      0.1,
+      0.8
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "rock",
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.66,
+      0.12,
+      0.14
+     ],
+     "at": [
+      0,
+      0.08,
+      0
+     ],
+     "color": "wood",
+     "shape": "cylinder",
+     "axis": "x"
+    },
+    {
+     "size": [
+      0.14,
+      0.12,
+      0.66
+     ],
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "color": "wood",
+     "shape": "cylinder",
+     "axis": "z"
+    },
+    {
+     "size": [
+      0.4,
+      0.55,
+      0.4
+     ],
+     "at": [
+      0,
+      0.14,
+      0
+     ],
+     "color": "fire",
+     "shape": "cone",
+     "glow": true
+    },
+    {
+     "size": [
+      0.22,
+      0.38,
+      0.22
+     ],
+     "at": [
+      0.04,
+      0.18,
+      0.04
+     ],
+     "color": "ember",
+     "shape": "cone",
+     "glow": true
+    }
+   ]
+  },
+  "b": {
+   "type": "prop",
+   "label": "Karung pasir",
+   "boxes": [
+    {
+     "size": [
+      0.5,
+      0.18,
+      0.46
+     ],
+     "at": [
+      -0.25,
+      0,
+      0
+     ],
+     "color": "sand"
+    },
+    {
+     "size": [
+      0.5,
+      0.18,
+      0.46
+     ],
+     "at": [
+      0.25,
+      0,
+      0
+     ],
+     "color": "sandDark"
+    },
+    {
+     "size": [
+      0.5,
+      0.18,
+      0.42
+     ],
+     "at": [
+      0,
+      0.18,
+      0
+     ],
+     "color": "sand"
+    },
+    {
+     "size": [
+      0.46,
+      0.16,
+      0.4
+     ],
+     "at": [
+      0.04,
+      0.36,
+      0
+     ],
+     "color": "sandDark"
+    }
+   ]
+  },
+  "x": {
+   "type": "prop",
+   "label": "Peti amunisi",
+   "boxes": [
+    {
+     "size": [
+      0.82,
+      0.34,
+      0.6
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "crate"
+    },
+    {
+     "size": [
+      0.84,
+      0.05,
+      0.62
+     ],
+     "at": [
+      0,
+      0.17,
+      0
+     ],
+     "color": "crateDark"
+    },
+    {
+     "size": [
+      0.56,
+      0.28,
+      0.46
+     ],
+     "at": [
+      -0.08,
+      0.34,
+      0
+     ],
+     "color": "crate"
+    },
+    {
+     "size": [
+      0.18,
+      0.1,
+      0.02
+     ],
+     "at": [
+      -0.08,
+      0.42,
+      0.24
+     ],
+     "color": "paper"
+    }
+   ]
+  },
+  "G": {
+   "type": "prop",
+   "label": "Rak senjata",
+   "boxes": [
+    {
+     "size": [
+      1,
+      0.1,
+      0.34
+     ],
+     "at": [
+      0,
+      0,
+      -0.2
+     ],
+     "color": "wood"
+    },
+    {
+     "size": [
+      1,
+      0.07,
+      0.1
+     ],
+     "at": [
+      0,
+      0.62,
+      -0.3
+     ],
+     "color": "wood"
+    },
+    {
+     "size": [
+      0.07,
+      0.9,
+      0.09
+     ],
+     "at": [
+      -0.3,
+      0.1,
+      -0.2
+     ],
+     "color": "gun"
+    },
+    {
+     "size": [
+      0.07,
+      0.9,
+      0.09
+     ],
+     "at": [
+      0,
+      0.1,
+      -0.2
+     ],
+     "color": "gun"
+    },
+    {
+     "size": [
+      0.07,
+      0.9,
+      0.09
+     ],
+     "at": [
+      0.3,
+      0.1,
+      -0.2
+     ],
+     "color": "gun"
+    },
+    {
+     "size": [
+      0.1,
+      0.24,
+      0.14
+     ],
+     "at": [
+      -0.3,
+      0.1,
+      -0.18
+     ],
+     "color": "wood"
+    },
+    {
+     "size": [
+      0.1,
+      0.24,
+      0.14
+     ],
+     "at": [
+      0.3,
+      0.1,
+      -0.18
+     ],
+     "color": "wood"
+    }
+   ]
+  },
+  "R": {
+   "type": "prop",
+   "label": "Radio lapangan",
+   "boxes": [
+    {
+     "size": [
+      0.86,
+      0.34,
+      0.6
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "crateDark"
+    },
+    {
+     "size": [
+      0.56,
+      0.34,
+      0.36
+     ],
+     "at": [
+      0,
+      0.34,
+      0
+     ],
+     "color": "radio"
+    },
+    {
+     "size": [
+      0.3,
+      0.12,
+      0.02
+     ],
+     "at": [
+      -0.08,
+      0.48,
+      0.19
+     ],
+     "color": "screenOn",
+     "glow": true
+    },
+    {
+     "size": [
+      0.08,
+      0.08,
+      0.02
+     ],
+     "at": [
+      0.18,
+      0.5,
+      0.19
+     ],
+     "color": "led",
+     "glow": true
+    },
+    {
+     "size": [
+      0.03,
+      0.8,
+      0.03
+     ],
+     "at": [
+      0.22,
+      0.68,
+      -0.1
+     ],
+     "color": "pole"
+    }
+   ]
+  },
+  "A": {
+   "type": "prop",
+   "label": "Antena radio",
+   "boxes": [
+    {
+     "size": [
+      0.5,
+      0.14,
+      0.5
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "rock"
+    },
+    {
+     "size": [
+      0.08,
+      1.85,
+      0.08
+     ],
+     "at": [
+      0,
+      0.14,
+      0
+     ],
+     "color": "pole",
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.6,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0,
+      1.5,
+      0
+     ],
+     "color": "pole"
+    },
+    {
+     "size": [
+      0.4,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0,
+      1.75,
+      0
+     ],
+     "color": "pole"
+    },
+    {
+     "size": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "at": [
+      0,
+      1.9,
+      0
+     ],
+     "color": "mapRed",
+     "shape": "sphere",
+     "glow": true
+    }
+   ]
+  },
+  "Y": {
+   "type": "prop",
+   "label": "Menara pengawas",
+   "boxes": [
+    {
+     "size": [
+      0.1,
+      1.3,
+      0.1
+     ],
+     "at": [
+      -0.36,
+      0,
+      -0.36
+     ],
+     "color": "wood"
+    },
+    {
+     "size": [
+      0.1,
+      1.3,
+      0.1
+     ],
+     "at": [
+      0.36,
+      0,
+      -0.36
+     ],
+     "color": "wood"
+    },
+    {
+     "size": [
+      0.1,
+      1.3,
+      0.1
+     ],
+     "at": [
+      -0.36,
+      0,
+      0.36
+     ],
+     "color": "wood"
+    },
+    {
+     "size": [
+      0.1,
+      1.3,
+      0.1
+     ],
+     "at": [
+      0.36,
+      0,
+      0.36
+     ],
+     "color": "wood"
+    },
+    {
+     "size": [
+      1,
+      0.1,
+      1
+     ],
+     "at": [
+      0,
+      1.3,
+      0
+     ],
+     "color": "crateDark"
+    },
+    {
+     "size": [
+      0.9,
+      0.3,
+      0.9
+     ],
+     "at": [
+      0,
+      1.4,
+      0
+     ],
+     "color": "wood"
+    },
+    {
+     "size": [
+      0.06,
+      0.5,
+      0.06
+     ],
+     "at": [
+      0,
+      1.65,
+      0
+     ],
+     "color": "wood"
+    },
+    {
+     "size": [
+      1,
+      0.4,
+      1
+     ],
+     "at": [
+      0,
+      2,
+      0
+     ],
+     "color": "canvasTrim",
+     "shape": "pyramid"
+    }
+   ]
+  },
+  "J": {
+   "type": "prop",
+   "label": "Truk (bak)",
+   "boxes": [
+    {
+     "size": [
+      0.34,
+      0.34,
+      0.14
+     ],
+     "at": [
+      -0.1,
+      0,
+      0.38
+     ],
+     "color": "tyre",
+     "shape": "cylinder",
+     "axis": "z"
+    },
+    {
+     "size": [
+      0.34,
+      0.34,
+      0.14
+     ],
+     "at": [
+      -0.1,
+      0,
+      -0.38
+     ],
+     "color": "tyre",
+     "shape": "cylinder",
+     "axis": "z"
+    },
+    {
+     "size": [
+      1,
+      0.14,
+      0.8
+     ],
+     "at": [
+      0,
+      0.2,
+      0
+     ],
+     "color": "vehicleDark"
+    },
+    {
+     "size": [
+      0.96,
+      0.56,
+      0.84
+     ],
+     "at": [
+      0.02,
+      0.34,
+      0
+     ],
+     "color": "canvas",
+     "shape": "cylinder",
+     "axis": "x"
+    },
+    {
+     "size": [
+      0.96,
+      0.3,
+      0.84
+     ],
+     "at": [
+      0.02,
+      0.34,
+      0
+     ],
+     "color": "vehicle"
+    }
+   ]
+  },
+  "j": {
+   "type": "prop",
+   "label": "Truk (kabin)",
+   "boxes": [
+    {
+     "size": [
+      0.34,
+      0.34,
+      0.14
+     ],
+     "at": [
+      0.1,
+      0,
+      0.38
+     ],
+     "color": "tyre",
+     "shape": "cylinder",
+     "axis": "z"
+    },
+    {
+     "size": [
+      0.34,
+      0.34,
+      0.14
+     ],
+     "at": [
+      0.1,
+      0,
+      -0.38
+     ],
+     "color": "tyre",
+     "shape": "cylinder",
+     "axis": "z"
+    },
+    {
+     "size": [
+      1,
+      0.14,
+      0.8
+     ],
+     "at": [
+      0,
+      0.2,
+      0
+     ],
+     "color": "vehicleDark"
+    },
+    {
+     "size": [
+      0.72,
+      0.66,
+      0.82
+     ],
+     "at": [
+      -0.12,
+      0.34,
+      0
+     ],
+     "color": "vehicle"
+    },
+    {
+     "size": [
+      0.04,
+      0.24,
+      0.66
+     ],
+     "at": [
+      0.26,
+      0.68,
+      0
+     ],
+     "color": "glass"
+    },
+    {
+     "size": [
+      0.26,
+      0.3,
+      0.74
+     ],
+     "at": [
+      0.37,
+      0.34,
+      0
+     ],
+     "color": "vehicle"
+    }
+   ]
+  },
+  "V": {
+   "type": "prop",
+   "label": "Drum bahan bakar",
+   "boxes": [
+    {
+     "size": [
+      0.42,
+      0.6,
+      0.42
+     ],
+     "at": [
+      -0.2,
+      0,
+      -0.12
+     ],
+     "color": "vehicle",
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.42,
+      0.6,
+      0.42
+     ],
+     "at": [
+      0.22,
+      0,
+      0.14
+     ],
+     "color": "vehicleDark",
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.44,
+      0.05,
+      0.44
+     ],
+     "at": [
+      -0.2,
+      0.3,
+      -0.12
+     ],
+     "color": "tyre",
+     "shape": "cylinder"
+    }
+   ]
+  },
+  "h": {
+   "type": "prop",
+   "label": "Jip (belakang)",
+   "boxes": [
+    {
+     "size": [
+      0.34,
+      0.34,
+      0.14
+     ],
+     "at": [
+      0,
+      0,
+      0.36
+     ],
+     "color": "tyre",
+     "shape": "cylinder",
+     "axis": "z"
+    },
+    {
+     "size": [
+      0.34,
+      0.34,
+      0.14
+     ],
+     "at": [
+      0,
+      0,
+      -0.36
+     ],
+     "color": "tyre",
+     "shape": "cylinder",
+     "axis": "z"
+    },
+    {
+     "size": [
+      1,
+      0.28,
+      0.76
+     ],
+     "at": [
+      0,
+      0.18,
+      0
+     ],
+     "color": "vehicle"
+    },
+    {
+     "size": [
+      0.34,
+      0.34,
+      0.14
+     ],
+     "at": [
+      -0.38,
+      0.46,
+      0
+     ],
+     "color": "tyre",
+     "shape": "cylinder",
+     "axis": "x"
+    },
+    {
+     "size": [
+      0.07,
+      0.44,
+      0.7
+     ],
+     "at": [
+      0.4,
+      0.46,
+      0
+     ],
+     "color": "vehicleDark"
+    }
+   ]
+  },
+  "H": {
+   "type": "prop",
+   "label": "Jip (depan)",
+   "boxes": [
+    {
+     "size": [
+      0.34,
+      0.34,
+      0.14
+     ],
+     "at": [
+      0.08,
+      0,
+      0.36
+     ],
+     "color": "tyre",
+     "shape": "cylinder",
+     "axis": "z"
+    },
+    {
+     "size": [
+      0.34,
+      0.34,
+      0.14
+     ],
+     "at": [
+      0.08,
+      0,
+      -0.36
+     ],
+     "color": "tyre",
+     "shape": "cylinder",
+     "axis": "z"
+    },
+    {
+     "size": [
+      0.9,
+      0.28,
+      0.76
+     ],
+     "at": [
+      -0.05,
+      0.18,
+      0
+     ],
+     "color": "vehicle"
+    },
+    {
+     "size": [
+      0.05,
+      0.3,
+      0.68
+     ],
+     "at": [
+      -0.3,
+      0.46,
+      0
+     ],
+     "color": "glass"
+    },
+    {
+     "size": [
+      0.04,
+      0.1,
+      0.14
+     ],
+     "at": [
+      0.42,
+      0.3,
+      0.2
+     ],
+     "color": "paper",
+     "glow": true
+    },
+    {
+     "size": [
+      0.04,
+      0.1,
+      0.14
+     ],
+     "at": [
+      0.42,
+      0.3,
+      -0.2
+     ],
+     "color": "paper",
+     "glow": true
+    }
+   ]
+  },
+  "u": {
+   "type": "prop",
+   "label": "Generator",
+   "boxes": [
+    {
+     "size": [
+      0.9,
+      0.5,
+      0.6
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "vehicleDark"
+    },
+    {
+     "size": [
+      0.5,
+      0.2,
+      0.4
+     ],
+     "at": [
+      -0.1,
+      0.5,
+      0
+     ],
+     "color": "vehicle"
+    },
+    {
+     "size": [
+      0.1,
+      0.34,
+      0.1
+     ],
+     "at": [
+      0.3,
+      0.5,
+      0
+     ],
+     "color": "gun",
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.07,
+      0.07,
+      0.02
+     ],
+     "at": [
+      0.2,
+      0.3,
+      0.31
+     ],
+     "color": "led",
+     "glow": true
+    }
+   ]
+  },
+  "F": {
+   "type": "prop",
+   "label": "Bendera",
+   "boxes": [
+    {
+     "size": [
+      0.34,
+      0.1,
+      0.34
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "rock"
+    },
+    {
+     "size": [
+      0.06,
+      1.8,
+      0.06
+     ],
+     "at": [
+      -0.2,
+      0.1,
+      0
+     ],
+     "color": "pole",
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.5,
+      0.18,
+      0.03
+     ],
+     "at": [
+      0.07,
+      1.68,
+      0
+     ],
+     "color": "flag"
+    },
+    {
+     "size": [
+      0.5,
+      0.18,
+      0.03
+     ],
+     "at": [
+      0.07,
+      1.5,
+      0
+     ],
+     "color": "paper"
+    }
+   ]
+  },
+  "E": {
+   "type": "prop",
+   "label": "Pos jaga",
+   "boxes": [
+    {
+     "size": [
+      0.14,
+      0.9,
+      0.14
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "pole"
+    },
+    {
+     "size": [
+      0.8,
+      0.12,
+      0.1
+     ],
+     "at": [
+      -0.1,
+      0.7,
+      0
+     ],
+     "color": "mapRed"
+    },
+    {
+     "size": [
+      0.2,
+      0.13,
+      0.11
+     ],
+     "at": [
+      -0.3,
+      0.695,
+      0
+     ],
+     "color": "paper"
+    }
+   ]
+  }
+ },
+ "spots": {
+  "desks": [
+   [
+    12,
+    19,
+    "up"
+   ],
+   [
+    14,
+    19,
+    "up"
+   ],
+   [
+    16,
+    19,
+    "up"
+   ],
+   [
+    22,
+    19,
+    "up"
+   ],
+   [
+    24,
+    19,
+    "up"
+   ],
+   [
+    26,
+    19,
+    "up"
+   ],
+   [
+    12,
+    22,
+    "up"
+   ],
+   [
+    14,
+    22,
+    "up"
+   ],
+   [
+    16,
+    22,
+    "up"
+   ],
+   [
+    22,
+    22,
+    "up"
+   ],
+   [
+    24,
+    22,
+    "up"
+   ],
+   [
+    26,
+    22,
+    "up"
+   ]
+  ],
+  "boss": [
+   [
+    19,
+    4,
+    "down"
+   ]
+  ],
+  "library": [
+   [
+    4,
+    3,
+    "up"
+   ],
+   [
+    5,
+    3,
+    "up"
+   ],
+   [
+    7,
+    3,
+    "up"
+   ],
+   [
+    8,
+    3,
+    "up"
+   ],
+   [
+    5,
+    4,
+    "right"
+   ],
+   [
+    8,
+    4,
+    "left"
+   ],
+   [
+    6,
+    5,
+    "up"
+   ]
+  ],
+  "server": [
+   [
+    30,
+    3,
+    "up"
+   ],
+   [
+    31,
+    3,
+    "up"
+   ],
+   [
+    33,
+    3,
+    "up"
+   ],
+   [
+    34,
+    3,
+    "up"
+   ],
+   [
+    30,
+    6,
+    "up"
+   ],
+   [
+    35,
+    6,
+    "up"
+   ]
+  ],
+  "whiteboard": [
+   [
+    17,
+    11,
+    "right"
+   ],
+   [
+    22,
+    11,
+    "left"
+   ],
+   [
+    17,
+    12,
+    "right"
+   ],
+   [
+    22,
+    12,
+    "left"
+   ],
+   [
+    18,
+    3,
+    "up"
+   ],
+   [
+    21,
+    3,
+    "up"
+   ]
+  ],
+  "briefing": [
+   [
+    20,
+    10,
+    "down"
+   ],
+   [
+    18,
+    13,
+    "up"
+   ],
+   [
+    19,
+    13,
+    "up"
+   ],
+   [
+    20,
+    13,
+    "up"
+   ],
+   [
+    21,
+    13,
+    "up"
+   ],
+   [
+    18,
+    10,
+    "down"
+   ],
+   [
+    22,
+    10,
+    "down"
+   ]
+  ],
+  "lounge": [
+   [
+    3,
+    18,
+    "down",
+    true
+   ],
+   [
+    5,
+    18,
+    "down",
+    true
+   ],
+   [
+    7,
+    18,
+    "down",
+    true
+   ],
+   [
+    3,
+    20,
+    "down",
+    true
+   ],
+   [
+    7,
+    20,
+    "down",
+    true
+   ],
+   [
+    3,
+    24,
+    "right",
+    true
+   ],
+   [
+    7,
+    24,
+    "left",
+    true
+   ],
+   [
+    5,
+    23,
+    "down"
+   ],
+   [
+    5,
+    25,
+    "up"
+   ]
+  ],
+  "door": [
+   [
+    19,
+    27,
+    "up"
+   ],
+   [
+    20,
+    27,
+    "up"
+   ]
+  ]
+ },
+ "rooms": [
+  {
+   "id": "ops",
+   "name": "Tenda operasi",
+   "rect": [
+    11,
+    16,
+    28,
+    23
+   ],
+   "area": [
+    0,
+    0,
+    39,
+    27
+   ]
+  },
+  {
+   "id": "intel",
+   "name": "Arsip intel",
+   "rect": [
+    3,
+    2,
+    10,
+    7
+   ]
+  },
+  {
+   "id": "cmd",
+   "name": "Tenda komandan",
+   "rect": [
+    14,
+    2,
+    25,
+    7
+   ]
+  },
+  {
+   "id": "radio",
+   "name": "Tenda radio",
+   "rect": [
+    29,
+    2,
+    37,
+    7
+   ]
+  },
+  {
+   "id": "war",
+   "name": "Meja peta",
+   "rect": [
+    16,
+    9,
+    23,
+    14
+   ]
+  },
+  {
+   "id": "barrack",
+   "name": "Barak",
+   "rect": [
+    2,
+    17,
+    9,
+    25
+   ]
+  }
+ ],
+ "zones": {
+  "library": "Arsip intel",
+  "whiteboard": "Meja peta",
+  "server": "Tenda radio",
+  "lounge": "Barak",
+  "boss": "Tenda komandan"
+ },
+ "activities": {
+  "arriving": {
+   "zone": "home",
+   "pose": "sit"
+  },
+  "idle": {
+   "zone": "home",
+   "pose": "sit"
+  },
+  "thinking": {
+   "zone": "stay",
+   "pose": "think"
+  },
+  "listening": {
+   "zone": "home",
+   "pose": "phone"
+  },
+  "planning": {
+   "zone": "whiteboard",
+   "pose": "write"
+  },
+  "delegating": {
+   "zone": "target",
+   "pose": "talk",
+   "at": "briefing",
+   "ms": 12000
+  },
+  "coding": {
+   "zone": "home",
+   "pose": "type",
+   "screen": "code"
+  },
+  "reading": {
+   "zone": "home",
+   "pose": "type",
+   "screen": "doc"
+  },
+  "research": {
+   "zone": "library",
+   "pose": "read"
+  },
+  "terminal": {
+   "zone": "server",
+   "pose": "type"
+  },
+  "waiting": {
+   "zone": "stay",
+   "pose": "raise"
+  },
+  "done": {
+   "zone": "lounge",
+   "pose": "coffee"
+  }
+ },
+ "characters": {
+  "uniform": "#5a6643",
+  "shirts": {
+   "boss": "#3c4529"
+  },
+  "pants": [
+   "#3c4229",
+   "#4a4f3c"
+  ],
+  "outfit": "military",
+  "headgear": {
+   "boss": "beret"
+  }
+ },
+ "backdrop": {
+  "type": "terrain",
+  "color": "#4f6a34",
+  "color2": "#6a8349",
+  "sky": "#a9c7d9",
+  "scatter": "trees"
+ },
+ "structures": [
+  {
+   "type": "tent",
+   "rect": [
+    3,
+    2,
+    10,
+    7
+   ],
+   "axis": "x",
+   "color": "#6f7a4e",
+   "trim": "canvasTrim",
+   "height": 2.4,
+   "roof": 0.06,
+   "caps": false
+  },
+  {
+   "type": "tent",
+   "rect": [
+    14,
+    2,
+    25,
+    7
+   ],
+   "axis": "x",
+   "color": "#5f6b3f",
+   "trim": "canvasTrim",
+   "height": 2.8,
+   "roof": 0.06,
+   "caps": false
+  },
+  {
+   "type": "tent",
+   "rect": [
+    29,
+    2,
+    36,
+    7
+   ],
+   "axis": "x",
+   "color": "#6f7a4e",
+   "trim": "canvasTrim",
+   "height": 2.4,
+   "roof": 0.06,
+   "caps": false
+  },
+  {
+   "type": "tent",
+   "rect": [
+    2,
+    10,
+    9,
+    15
+   ],
+   "axis": "x",
+   "color": "#7a6e48",
+   "trim": "canvasTrim",
+   "height": 2.2,
+   "roof": 0.06,
+   "caps": false
+  },
+  {
+   "type": "tent",
+   "rect": [
+    11,
+    17,
+    28,
+    23
+   ],
+   "axis": "x",
+   "color": "#66724a",
+   "trim": "canvasTrim",
+   "height": 2.8,
+   "roof": 0.06,
+   "caps": false
+  },
+  {
+   "type": "tent",
+   "rect": [
+    2,
+    17,
+    9,
+    22
+   ],
+   "axis": "x",
+   "color": "#77804f",
+   "trim": "canvasTrim",
+   "height": 2.2,
+   "roof": 0.06,
+   "caps": false
+  }
+ ],
+ "palette": {
+  "bg": "#1c2418",
+  "floor": "#5e6250",
+  "floorAlt": "#5a5e4c",
+  "floorLine": "#4c5040",
+  "tile": "#55594a",
+  "tileLine": "#4a4e40",
+  "carpet": "#6a6844",
+  "carpetDot": "#77754e",
+  "carpet2": "#6e5c3e",
+  "carpet2Dot": "#7d6a49",
+  "wall": "#3e4434",
+  "wallTop": "#7d8463",
+  "wallTrim": "#262a20",
+  "baseboard": "#2f3427",
+  "door": "#4a4f3c",
+  "doormat": "#8a7a4a",
+  "desk": "#5a5236",
+  "deskTop": "#86764c",
+  "deskEdge": "#44391f",
+  "bossDesk": "#3b2f22",
+  "bossDeskTop": "#5a4632",
+  "monitor": "#1a1d17",
+  "screenOff": "#20261c",
+  "screenOn": "#0c1a0c",
+  "paper": "#e6dfc8",
+  "paperLine": "#9c9478",
+  "code": [
+   "#7dff7a",
+   "#b8ff8a",
+   "#ffd166"
+  ],
+  "keyboard": "#a8ad96",
+  "chair": "#2f3427",
+  "chairLight": "#454c3a",
+  "shelf": "#3b3f2f",
+  "shelfLight": "#4a5039",
+  "books": [
+   "#6f7a4e",
+   "#8a7a4a",
+   "#5a6643",
+   "#9c8a5a",
+   "#4f5a3a"
+  ],
+  "server": "#20241c",
+  "serverEdge": "#373d2e",
+  "led": "#7dff7a",
+  "ledAlt": "#ff5c47",
+  "ledOff": "#1d2b1a",
+  "board": "#e6dfc8",
+  "boardFrame": "#3b3f2f",
+  "ink": [
+   "#c0392b",
+   "#2f4f8f",
+   "#2a5d2b"
+  ],
+  "pot": "#4a4f3c",
+  "potDark": "#3b3f2f",
+  "leaf": "#5a7a3a",
+  "leafDark": "#41592a",
+  "couch": "#4f5a3a",
+  "couchDark": "#3c4529",
+  "coffee": "#2a2e24",
+  "coffeeAccent": "#ff5c47",
+  "cup": "#d8d2bc",
+  "table": "#5c4f3a",
+  "tableEdge": "#4a3f2e",
+  "shadow": "rgba(0,0,0,0.3)",
+  "mapTop": "#7d9a5a",
+  "mapWater": "#4f7a8f",
+  "mapRed": "#c0392b",
+  "mapBlue": "#2f4f8f",
+  "sand": "#b8a676",
+  "sandDark": "#9c8c5e",
+  "pole": "#c9c9c0",
+  "flag": "#c0392b",
+  "grass": "#5f7a3c",
+  "grassDot": "#7a9650",
+  "dirt": "#8a7350",
+  "dirtDot": "#a38b62",
+  "canvas": "#6f7a4e",
+  "canvasTrim": "#3f4630",
+  "mapForest": "#4f7a3a",
+  "cot": "#66704a",
+  "wood": "#7a5a36",
+  "rock": "#8a877d",
+  "fire": "#ff8c2a",
+  "ember": "#ffd166",
+  "crate": "#7d7248",
+  "crateDark": "#4f482e",
+  "gun": "#23261f",
+  "radio": "#46503a",
+  "vehicle": "#58653a",
+  "vehicleDark": "#3a4228",
+  "tyre": "#1c1d1a",
+  "glass": "#9cc3d6"
+ }
+}

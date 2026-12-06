@@ -1,0 +1,1249 @@
+{
+  "name": "Pabrik",
+  "description": "Lantai pabrik: stasiun kerja, konveyor, mesin press, rak bahan baku, papan produksi, kantin dan kantor mandor.",
+  "ambience": {
+    "style": "warehouse"
+  },
+  "tileSize": 16,
+  "map": [
+    "################################",
+    "#KKKKKKKKo#:WWWWWW:P#.XSX.XSX.X#",
+    "#,,,,,,,,,#:::::::::#..........#",
+    "#,KKK,KK,,#:::::::::#..........#",
+    "#,,,,,,,,,#:::TT::::#..vVvVvV..#",
+    "#,,,,,,,,,.:::::::::...........#",
+    "#..............................#",
+    "#..............................#",
+    "#o.Ff.o.....................ddd#",
+    "#........D.D.D.D.D.D..........o#",
+    "#..............................#",
+    "#......................#########",
+    "#ccccc;;...............#:::::BB#",
+    "#;;;;;;;.D.D.D.D.D.D...#:::::::#",
+    "#;;;;;;;................:::::::#",
+    "#;TT;;;;................::MMM::#",
+    "#;;;;;;;.vVvVv....VvVv.#:::::::#",
+    "#;;;;;;;...............#:::::::#",
+    "#C;;;;;Poo............d#::::::P#",
+    "###############__###############"
+  ],
+  "legend": {
+    "#": {
+      "type": "wall"
+    },
+    ".": {
+      "type": "floor",
+      "variant": "tile"
+    },
+    ",": {
+      "type": "floor",
+      "variant": "carpet"
+    },
+    ":": {
+      "type": "floor",
+      "variant": "floor"
+    },
+    ";": {
+      "type": "floor",
+      "variant": "carpet2"
+    },
+    "_": {
+      "type": "door"
+    },
+    "D": {
+      "type": "desk",
+      "base": "tile"
+    },
+    "M": {
+      "type": "bossdesk",
+      "base": "floor"
+    },
+    "W": {
+      "type": "whiteboard",
+      "base": "floor"
+    },
+    "S": {
+      "type": "server",
+      "base": "tile"
+    },
+    "B": {
+      "type": "bookshelf",
+      "base": "floor"
+    },
+    "T": {
+      "type": "table",
+      "base": "floor"
+    },
+    "C": {
+      "type": "coffee",
+      "base": "carpet2"
+    },
+    "P": {
+      "type": "plant",
+      "base": "floor"
+    },
+    "c": {
+      "type": "couch",
+      "base": "carpet2",
+      "seat": true
+    },
+    "v": {
+      "type": "prop",
+      "base": "tile",
+      "label": "Konveyor",
+      "boxes": [
+        {
+          "size": [
+            0.12,
+            0.3,
+            0.5
+          ],
+          "at": [
+            -0.34,
+            0,
+            0
+          ],
+          "color": "steelDark"
+        },
+        {
+          "size": [
+            0.12,
+            0.3,
+            0.5
+          ],
+          "at": [
+            0.34,
+            0,
+            0
+          ],
+          "color": "steelDark"
+        },
+        {
+          "size": [
+            1,
+            0.1,
+            0.62
+          ],
+          "at": [
+            0,
+            0.3,
+            0
+          ],
+          "color": "belt"
+        },
+        {
+          "size": [
+            1,
+            0.08,
+            0.06
+          ],
+          "at": [
+            0,
+            0.34,
+            -0.33
+          ],
+          "color": "safety"
+        },
+        {
+          "size": [
+            1,
+            0.08,
+            0.06
+          ],
+          "at": [
+            0,
+            0.34,
+            0.33
+          ],
+          "color": "safety"
+        }
+      ]
+    },
+    "V": {
+      "type": "prop",
+      "base": "tile",
+      "label": "Konveyor",
+      "boxes": [
+        {
+          "size": [
+            0.12,
+            0.3,
+            0.5
+          ],
+          "at": [
+            -0.34,
+            0,
+            0
+          ],
+          "color": "steelDark"
+        },
+        {
+          "size": [
+            0.12,
+            0.3,
+            0.5
+          ],
+          "at": [
+            0.34,
+            0,
+            0
+          ],
+          "color": "steelDark"
+        },
+        {
+          "size": [
+            1,
+            0.1,
+            0.62
+          ],
+          "at": [
+            0,
+            0.3,
+            0
+          ],
+          "color": "belt"
+        },
+        {
+          "size": [
+            1,
+            0.08,
+            0.06
+          ],
+          "at": [
+            0,
+            0.34,
+            -0.33
+          ],
+          "color": "safety"
+        },
+        {
+          "size": [
+            1,
+            0.08,
+            0.06
+          ],
+          "at": [
+            0,
+            0.34,
+            0.33
+          ],
+          "color": "safety"
+        },
+        {
+          "size": [
+            0.38,
+            0.28,
+            0.38
+          ],
+          "at": [
+            0,
+            0.4,
+            0
+          ],
+          "color": "crate"
+        },
+        {
+          "size": [
+            0.4,
+            0.04,
+            0.08
+          ],
+          "at": [
+            0,
+            0.68,
+            0
+          ],
+          "color": "safety"
+        }
+      ]
+    },
+    "X": {
+      "type": "prop",
+      "base": "tile",
+      "label": "Mesin press",
+      "boxes": [
+        {
+          "size": [
+            0.9,
+            0.4,
+            0.7
+          ],
+          "at": [
+            0,
+            0,
+            -0.1
+          ],
+          "color": "steelDark"
+        },
+        {
+          "size": [
+            0.14,
+            0.6,
+            0.4
+          ],
+          "at": [
+            -0.36,
+            0.4,
+            -0.2
+          ],
+          "color": "steel"
+        },
+        {
+          "size": [
+            0.14,
+            0.6,
+            0.4
+          ],
+          "at": [
+            0.36,
+            0.4,
+            -0.2
+          ],
+          "color": "steel"
+        },
+        {
+          "size": [
+            0.9,
+            0.26,
+            0.6
+          ],
+          "at": [
+            0,
+            1,
+            -0.15
+          ],
+          "color": "machine"
+        },
+        {
+          "size": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "at": [
+            0,
+            0.7,
+            -0.15
+          ],
+          "color": "steel"
+        },
+        {
+          "size": [
+            0.36,
+            0.14,
+            0.02
+          ],
+          "at": [
+            0,
+            0.16,
+            0.26
+          ],
+          "color": "screenOn",
+          "glow": true
+        },
+        {
+          "size": [
+            0.12,
+            0.12,
+            0.12
+          ],
+          "at": [
+            0.28,
+            1.26,
+            -0.15
+          ],
+          "color": "warn",
+          "glow": true
+        }
+      ]
+    },
+    "K": {
+      "type": "prop",
+      "base": "carpet",
+      "label": "Rak bahan baku",
+      "boxes": [
+        {
+          "size": [
+            0.06,
+            1.1,
+            0.5
+          ],
+          "at": [
+            -0.46,
+            0,
+            -0.1
+          ],
+          "color": "rack"
+        },
+        {
+          "size": [
+            0.06,
+            1.1,
+            0.5
+          ],
+          "at": [
+            0.46,
+            0,
+            -0.1
+          ],
+          "color": "rack"
+        },
+        {
+          "size": [
+            0.96,
+            0.05,
+            0.5
+          ],
+          "at": [
+            0,
+            0.45,
+            -0.1
+          ],
+          "color": "safety"
+        },
+        {
+          "size": [
+            0.96,
+            0.05,
+            0.5
+          ],
+          "at": [
+            0,
+            0.95,
+            -0.1
+          ],
+          "color": "safety"
+        },
+        {
+          "size": [
+            0.8,
+            0.18,
+            0.36
+          ],
+          "at": [
+            0,
+            0.05,
+            -0.1
+          ],
+          "color": "steel"
+        },
+        {
+          "size": [
+            0.36,
+            0.34,
+            0.36
+          ],
+          "at": [
+            -0.2,
+            0.5,
+            -0.1
+          ],
+          "color": "crate"
+        },
+        {
+          "size": [
+            0.32,
+            0.28,
+            0.36
+          ],
+          "at": [
+            0.22,
+            0.5,
+            -0.1
+          ],
+          "color": "drum"
+        },
+        {
+          "size": [
+            0.7,
+            0.14,
+            0.34
+          ],
+          "at": [
+            0,
+            1,
+            -0.1
+          ],
+          "color": "crateDark"
+        }
+      ]
+    },
+    "o": {
+      "type": "prop",
+      "base": "tile",
+      "label": "Palet peti",
+      "boxes": [
+        {
+          "size": [
+            0.86,
+            0.06,
+            0.8
+          ],
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "color": "crateDark"
+        },
+        {
+          "size": [
+            0.8,
+            0.05,
+            0.74
+          ],
+          "at": [
+            0,
+            0.09,
+            0
+          ],
+          "color": "crate"
+        },
+        {
+          "size": [
+            0.62,
+            0.4,
+            0.6
+          ],
+          "at": [
+            -0.04,
+            0.14,
+            0
+          ],
+          "color": "crate"
+        },
+        {
+          "size": [
+            0.4,
+            0.3,
+            0.4
+          ],
+          "at": [
+            0.06,
+            0.54,
+            0.02
+          ],
+          "color": "crateDark"
+        },
+        {
+          "size": [
+            0.63,
+            0.05,
+            0.1
+          ],
+          "at": [
+            -0.04,
+            0.32,
+            0.28
+          ],
+          "color": "safety"
+        }
+      ]
+    },
+    "d": {
+      "type": "prop",
+      "base": "tile",
+      "label": "Drum oli",
+      "boxes": [
+        {
+          "size": [
+            0.5,
+            0.68,
+            0.5
+          ],
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "color": "drum"
+        },
+        {
+          "size": [
+            0.54,
+            0.05,
+            0.54
+          ],
+          "at": [
+            0,
+            0.18,
+            0
+          ],
+          "color": "steelDark"
+        },
+        {
+          "size": [
+            0.54,
+            0.05,
+            0.54
+          ],
+          "at": [
+            0,
+            0.46,
+            0
+          ],
+          "color": "steelDark"
+        },
+        {
+          "size": [
+            0.12,
+            0.05,
+            0.12
+          ],
+          "at": [
+            0.12,
+            0.68,
+            0
+          ],
+          "color": "safety"
+        }
+      ]
+    },
+    "F": {
+      "type": "prop",
+      "base": "tile",
+      "label": "Forklift",
+      "boxes": [
+        {
+          "size": [
+            1,
+            0.4,
+            0.66
+          ],
+          "at": [
+            0,
+            0.14,
+            0
+          ],
+          "color": "machine"
+        },
+        {
+          "size": [
+            0.3,
+            0.28,
+            0.72
+          ],
+          "at": [
+            -0.2,
+            0,
+            0
+          ],
+          "color": "tire"
+        },
+        {
+          "size": [
+            0.07,
+            0.56,
+            0.07
+          ],
+          "at": [
+            -0.3,
+            0.54,
+            -0.26
+          ],
+          "color": "steelDark"
+        },
+        {
+          "size": [
+            0.07,
+            0.56,
+            0.07
+          ],
+          "at": [
+            -0.3,
+            0.54,
+            0.26
+          ],
+          "color": "steelDark"
+        },
+        {
+          "size": [
+            0.7,
+            0.07,
+            0.62
+          ],
+          "at": [
+            0.05,
+            1.1,
+            0
+          ],
+          "color": "steelDark"
+        },
+        {
+          "size": [
+            0.12,
+            0.12,
+            0.12
+          ],
+          "at": [
+            0.05,
+            1.17,
+            0
+          ],
+          "color": "warn",
+          "glow": true
+        }
+      ]
+    },
+    "f": {
+      "type": "prop",
+      "base": "tile",
+      "label": "Forklift",
+      "boxes": [
+        {
+          "size": [
+            0.12,
+            1.2,
+            0.5
+          ],
+          "at": [
+            -0.4,
+            0,
+            0
+          ],
+          "color": "steelDark"
+        },
+        {
+          "size": [
+            0.7,
+            0.06,
+            0.1
+          ],
+          "at": [
+            0,
+            0.1,
+            -0.18
+          ],
+          "color": "steel"
+        },
+        {
+          "size": [
+            0.7,
+            0.06,
+            0.1
+          ],
+          "at": [
+            0,
+            0.1,
+            0.18
+          ],
+          "color": "steel"
+        },
+        {
+          "size": [
+            0.46,
+            0.38,
+            0.5
+          ],
+          "at": [
+            0.06,
+            0.16,
+            0
+          ],
+          "color": "crate"
+        }
+      ]
+    }
+  },
+  "spots": {
+    "desks": [
+      [
+        9,
+        10,
+        "up"
+      ],
+      [
+        11,
+        10,
+        "up"
+      ],
+      [
+        13,
+        10,
+        "up"
+      ],
+      [
+        15,
+        10,
+        "up"
+      ],
+      [
+        17,
+        10,
+        "up"
+      ],
+      [
+        19,
+        10,
+        "up"
+      ],
+      [
+        9,
+        14,
+        "up"
+      ],
+      [
+        11,
+        14,
+        "up"
+      ],
+      [
+        13,
+        14,
+        "up"
+      ],
+      [
+        15,
+        14,
+        "up"
+      ],
+      [
+        17,
+        14,
+        "up"
+      ],
+      [
+        19,
+        14,
+        "up"
+      ]
+    ],
+    "boss": [
+      [
+        27,
+        14,
+        "down"
+      ]
+    ],
+    "library": [
+      [
+        2,
+        2,
+        "up"
+      ],
+      [
+        4,
+        2,
+        "up"
+      ],
+      [
+        6,
+        2,
+        "up"
+      ],
+      [
+        8,
+        2,
+        "up"
+      ],
+      [
+        3,
+        4,
+        "up"
+      ],
+      [
+        6,
+        4,
+        "up"
+      ],
+      [
+        7,
+        4,
+        "up"
+      ]
+    ],
+    "server": [
+      [
+        22,
+        2,
+        "up"
+      ],
+      [
+        23,
+        2,
+        "up"
+      ],
+      [
+        24,
+        2,
+        "up"
+      ],
+      [
+        26,
+        2,
+        "up"
+      ],
+      [
+        27,
+        2,
+        "up"
+      ],
+      [
+        28,
+        2,
+        "up"
+      ],
+      [
+        30,
+        2,
+        "up"
+      ]
+    ],
+    "whiteboard": [
+      [
+        12,
+        2,
+        "up"
+      ],
+      [
+        13,
+        2,
+        "up"
+      ],
+      [
+        15,
+        2,
+        "up"
+      ],
+      [
+        16,
+        2,
+        "up"
+      ],
+      [
+        17,
+        2,
+        "up"
+      ],
+      [
+        14,
+        5,
+        "up"
+      ],
+      [
+        15,
+        5,
+        "up"
+      ]
+    ],
+    "lounge": [
+      [
+        1,
+        12,
+        "down",
+        true
+      ],
+      [
+        2,
+        12,
+        "down",
+        true
+      ],
+      [
+        3,
+        12,
+        "down",
+        true
+      ],
+      [
+        4,
+        12,
+        "down",
+        true
+      ],
+      [
+        5,
+        12,
+        "down",
+        true
+      ],
+      [
+        2,
+        14,
+        "down"
+      ],
+      [
+        3,
+        14,
+        "down"
+      ],
+      [
+        3,
+        16,
+        "up"
+      ]
+    ],
+    "door": [
+      [
+        15,
+        19,
+        "up"
+      ],
+      [
+        16,
+        19,
+        "up"
+      ]
+    ],
+    "briefing": [
+      [
+        14,
+        3,
+        "down"
+      ],
+      [
+        15,
+        3,
+        "down"
+      ],
+      [
+        13,
+        4,
+        "right"
+      ],
+      [
+        16,
+        4,
+        "left"
+      ],
+      [
+        13,
+        5,
+        "up"
+      ],
+      [
+        16,
+        5,
+        "up"
+      ]
+    ]
+  },
+  "rooms": [
+    {
+      "id": "work",
+      "name": "Stasiun kerja",
+      "rect": [
+        7,
+        7,
+        23,
+        18
+      ],
+      "area": [
+        0,
+        0,
+        31,
+        19
+      ]
+    },
+    {
+      "id": "library",
+      "name": "Gudang bahan",
+      "rect": [
+        0,
+        0,
+        10,
+        6
+      ]
+    },
+    {
+      "id": "whiteboard",
+      "name": "Papan produksi",
+      "rect": [
+        10,
+        0,
+        20,
+        6
+      ]
+    },
+    {
+      "id": "server",
+      "name": "Ruang mesin",
+      "rect": [
+        20,
+        0,
+        31,
+        6
+      ]
+    },
+    {
+      "id": "lounge",
+      "name": "Kantin",
+      "rect": [
+        0,
+        11,
+        7,
+        19
+      ]
+    },
+    {
+      "id": "boss",
+      "name": "Kantor mandor",
+      "rect": [
+        23,
+        11,
+        31,
+        19
+      ]
+    }
+  ],
+  "zones": {
+    "library": "Gudang bahan",
+    "server": "Ruang mesin",
+    "whiteboard": "Papan produksi",
+    "lounge": "Kantin",
+    "boss": "Kantor mandor"
+  },
+  "activities": {
+    "arriving": {
+      "zone": "home",
+      "pose": "sit"
+    },
+    "idle": {
+      "zone": "home",
+      "pose": "sit"
+    },
+    "thinking": {
+      "zone": "stay",
+      "pose": "think"
+    },
+    "listening": {
+      "zone": "home",
+      "pose": "phone"
+    },
+    "planning": {
+      "zone": "whiteboard",
+      "pose": "write"
+    },
+    "delegating": {
+      "zone": "target",
+      "pose": "talk",
+      "at": "briefing",
+      "ms": 12000
+    },
+    "coding": {
+      "zone": "home",
+      "pose": "type",
+      "screen": "code"
+    },
+    "reading": {
+      "zone": "home",
+      "pose": "type",
+      "screen": "doc"
+    },
+    "research": {
+      "zone": "library",
+      "pose": "read"
+    },
+    "terminal": {
+      "zone": "server",
+      "pose": "type"
+    },
+    "waiting": {
+      "zone": "stay",
+      "pose": "raise"
+    },
+    "done": {
+      "zone": "lounge",
+      "pose": "coffee"
+    }
+  },
+  "characters": {
+    "helmet": true,
+    "shirts": {
+      "boss": "#d9d9d2",
+      "research": "#2f8f83",
+      "coder": "#2f5f9e",
+      "tester": "#4c8c3f",
+      "security": "#b33a32",
+      "docs": "#7a5aa6",
+      "ops": "#d9701e",
+      "generic": "#c99a12"
+    },
+    "pants": [
+      "#26354d",
+      "#33373d",
+      "#4a4034"
+    ]
+  },
+  "palette": {
+    "bg": "#121416",
+    "floor": "#9a958a",
+    "floorAlt": "#948f84",
+    "floorLine": "#827d73",
+    "tile": "#73777a",
+    "tileLine": "#62666a",
+    "carpet": "#7d6a52",
+    "carpetDot": "#8b775d",
+    "carpet2": "#4f6b68",
+    "carpet2Dot": "#5b7a76",
+    "wall": "#5a4038",
+    "wallTop": "#8c9298",
+    "wallTrim": "#2a2422",
+    "baseboard": "#f2b705",
+    "door": "#4a4f55",
+    "doormat": "#f2b705",
+    "desk": "#4b5661",
+    "deskTop": "#8d9aa5",
+    "deskEdge": "#353d45",
+    "bossDesk": "#5c3d28",
+    "bossDeskTop": "#8a5e3c",
+    "monitor": "#1c1f23",
+    "screenOff": "#28303a",
+    "screenOn": "#0f2420",
+    "paper": "#ece6d6",
+    "paperLine": "#ada48d",
+    "code": [
+      "#f2b705",
+      "#7ee787",
+      "#ff8c42",
+      "#8fd3ff"
+    ],
+    "keyboard": "#c3c7cb",
+    "chair": "#26292e",
+    "chairLight": "#40454c",
+    "shelf": "#3f4a56",
+    "shelfLight": "#586676",
+    "books": [
+      "#c28a4a",
+      "#9b6a35",
+      "#2f5f9e",
+      "#b33a32",
+      "#d9a441"
+    ],
+    "server": "#2b3036",
+    "serverEdge": "#4a525c",
+    "led": "#7ee787",
+    "ledAlt": "#f2b705",
+    "ledOff": "#22302a",
+    "board": "#eef0ea",
+    "boardFrame": "#f2b705",
+    "ink": [
+      "#c0392b",
+      "#1f5fbf",
+      "#2a8c4a"
+    ],
+    "pot": "#6b6f73",
+    "potDark": "#505458",
+    "leaf": "#5a9550",
+    "leafDark": "#3d7337",
+    "couch": "#b5651d",
+    "couchDark": "#8a4a14",
+    "coffee": "#33373c",
+    "coffeeAccent": "#d9534f",
+    "cup": "#f2efe8",
+    "table": "#a88556",
+    "tableEdge": "#7f623c",
+    "shadow": "rgba(0,0,0,0.25)",
+    "machine": "#f2b705",
+    "safety": "#f2b705",
+    "steel": "#9ba3ab",
+    "steelDark": "#454c54",
+    "belt": "#1d2023",
+    "crate": "#b98a50",
+    "crateDark": "#8c6335",
+    "rack": "#2f5f9e",
+    "drum": "#b8452f",
+    "tire": "#17181a",
+    "warn": "#ff5a1f"
+  }
+}

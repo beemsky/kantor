@@ -1,0 +1,15 @@
+name: Idea
+description: Something Kantor could do
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do?
+      description: The situation you're in and what you'd like to see or do in the office.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it could work

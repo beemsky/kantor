@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kantor">
+  <polygon points="6,35 32,22 32,6 6,19" fill="#ffcf6b"/>
+  <polygon points="32,22 58,35 58,19 32,6" fill="#e0a542"/>
+  <polygon points="6,35 32,22 58,35 32,48" fill="#2b2836"/>
+  <ellipse cx="32" cy="37.5" rx="5" ry="2.2" fill="#1c1a24"/>
+  <rect x="29" y="28" width="6" height="9" rx="1" fill="#7c6cf2"/>
+  <rect x="29" y="21" width="6" height="6" rx="1" fill="#f5d0a9"/>
+  <rect x="29" y="20" width="6" height="2" fill="#3b2a20"/>
+  <polygon points="6,35 32,48 32,44 6,31" fill="#ffe3a3"/>
+  <polygon points="32,48 58,35 58,31 32,44" fill="#f2bd5c"/>
+</svg>

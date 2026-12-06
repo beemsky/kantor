@@ -1,0 +1,24 @@
+name: Share a theme
+description: A theme you made that others might like in the built-in set
+labels: [theme]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Theme name and place
+      placeholder: Toko Roti, a small bakery with a kitchen and a shop front
+    validations:
+      required: true
+  - type: textarea
+    id: json
+    attributes:
+      label: theme.json
+      description: Paste the file from `~/.kantor/themes/<id>/theme.json` (it must pass `node scripts/check-theme.mjs`).
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drop an image of the office in this theme.

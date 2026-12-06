@@ -1,0 +1,55 @@
+{
+  "name": "kantor",
+  "version": "0.3.0",
+  "description": "A 3D office for your Claude Code team: watch every agent work, send prompts, hire subagents with their skills, and turn the office into any place you describe. Ships as a Claude Code plugin.",
+  "type": "module",
+  "bin": {
+    "kantor": "bridge/server.mjs"
+  },
+  "scripts": {
+    "start": "node bridge/server.mjs",
+    "simulate": "node scripts/simulate.mjs --loop",
+    "install-hooks": "node scripts/install-hooks.mjs",
+    "test": "node --test test/*.mjs",
+    "build:demo": "node scripts/build-standalone.mjs",
+    "check-theme": "node scripts/check-theme.mjs"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "claude-code",
+    "claude-code-plugin",
+    "agents",
+    "subagents",
+    "orchestrator",
+    "visualization",
+    "3d",
+    "pixel-art",
+    "vibe-coding"
+  ],
+  "license": "MIT",
+  "files": [
+    ".claude-plugin",
+    "team",
+    "bridge",
+    "docs",
+    "hooks",
+    "prompts",
+    "scripts",
+    "skills",
+    "themes",
+    "web",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://github.com/beemsky/kantor",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/beemsky/kantor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/beemsky/kantor/issues"
+  },
+  "author": "beemsky"
+}
