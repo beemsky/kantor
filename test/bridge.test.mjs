@@ -3,7 +3,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, execFileSync, spawnSync } from 'node:child_process';
 import { request } from 'node:http';
-import { mkdtempSync, readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, existsSync, mkdirSync, writeFileSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -111,6 +111,18 @@ test('project with a worktree, and file touches land in it', async () => {
   assert.ok(p.folders.some((f) => f.name === 'src'));
   const state = (await api('/api/state')).body;
   assert.equal(state.agents.find((a) => a.id === 'a1').branch, 'feature/login');
+});
+
+test('an agent working through a symlink or junction still lands in its worktree', async () => {
+  const link = join(mkdtempSync(join(tmpdir(), 'ao-link-')), 'via-link');
+  symlinkSync(project, link, process.platform === 'win32' ? 'junction' : 'dir');
+  const wt = join(link, '.claude', 'worktrees', 'agent-1');
+  await fetch(base + '/hook', { method: 'POST', body: JSON.stringify({ hook_event_name: 'PreToolUse', session_id: 's1', cwd: wt, agent_id: 'a1', agent_type: 'backend-dev', tool_name: 'Read', tool_input: { file_path: join(wt, 'src/auth/session-via-link.ts') } }) });
+  await new Promise((res) => setTimeout(res, 300));
+  const p = (await api('/api/projects')).body.find((x) => x.worktrees.length === 2);
+  assert.ok(p, 'one project, not a second one for the link');
+  assert.equal(p.touches.at(-1).file, 'src/auth/session-via-link.ts');
+  assert.equal(p.touches.at(-1).branch, 'feature/login');
 });
 
 test('hire an agent: draft then save', async () => {

@@ -2,6 +2,7 @@
 // agents touched recently. Everything here is read-only on the project.
 
 import { execFile } from 'node:child_process';
+import { realpathSync } from 'node:fs';
 import { readdir } from 'node:fs/promises';
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 
@@ -11,8 +12,33 @@ const MAX_TOUCHES = 300;
 const RESCAN_MS = 15_000;
 const WIN = process.platform === 'win32';
 
+/**
+ * The real path, following symlinks and junctions, so a folder reached through a link
+ * (macOS /var -> /private/var, a Windows junction or subst drive) matches what git reports.
+ * For a path that doesn't exist yet, its nearest existing parent is resolved.
+ */
+const realCache = new Map();
+function real(p) {
+  const abs = resolve(p);
+  const hit = realCache.get(abs);
+  if (hit) return hit;
+  let head = abs;
+  const tail = [];
+  let out = abs;
+  for (;;) {
+    try { out = join(realpathSync.native(head), ...tail.reverse()); break; } catch { /* go up */ }
+    const up = dirname(head);
+    if (up === head) break;
+    tail.push(basename(head));
+    head = up;
+  }
+  if (realCache.size > 2000) realCache.clear();
+  realCache.set(abs, out);
+  return out;
+}
+
 const norm = (p) => {
-  const r = resolve(p);
+  const r = real(p);
   return WIN ? r.toLowerCase() : r;
 };
 const inside = (child, parent) => {
@@ -147,7 +173,7 @@ export class ProjectTracker {
     const abs = isAbsolute(filePath) ? resolve(filePath) : resolve(cwd, filePath);
     const loc = this.locate(abs) || this.locate(cwd);
     if (!loc) return null;
-    const rel = relative(loc.wt.path, abs).split(sep).join('/');
+    const rel = relative(real(loc.wt.path), real(abs)).split(sep).join('/');
     if (rel.startsWith('..')) return null;
     const top = rel.includes('/') ? rel.split('/')[0] + '/' : rel;
     const t = { file: rel, top, worktree: loc.wt.path, branch: loc.wt.branch, agentId, act, ts: Date.now() };

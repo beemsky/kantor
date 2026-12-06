@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 (2026-12-06)
+
+- A project opened through a symlink, junction or `subst` drive (always the case for temporary folders on macOS) now records the files agents touch in the right worktree, instead of losing them.
+- CI runs the tests on Linux, macOS and Windows with current GitHub Actions.
+
 ## 0.3.1 (2026-12-06)
 
 Security fixes for 0.3.0, found by Kantor's own `reviewer` agent in a test run of the office. Please update.
