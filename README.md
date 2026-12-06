@@ -107,7 +107,7 @@ Claude Code (plugin hooks + mod) ──▶ bridge on 127.0.0.1 ──▶ the off
 
 ### Security
 
-The bridge listens on `127.0.0.1` only. Every action (prompts, sessions, hiring, themes) needs a random token from `~/.kantor/token` that only the page served by the bridge receives, and requests from other origins are refused. Agent files are written only after you press save and never overwrite an existing agent. Prompts and file names never leave your machine. See [SECURITY.md](SECURITY.md) to report a problem.
+The bridge listens on `127.0.0.1` only and answers only to local host names, so a website cannot reach it through DNS rebinding. Every action (prompts, sessions, hiring, themes) needs a random token from `~/.kantor/token` that only the page served by the bridge receives, and requests from other origins are refused. Agent files are written only after you press save and never overwrite an existing agent. Prompts and file names never leave your machine. See [SECURITY.md](SECURITY.md) to report a problem.
 
 ## Without the plugin
 

@@ -18,6 +18,7 @@ import { ChatStore, chatFromHook } from '../web/js/core/chat.js';
 import { draftAgent, installTeam, listDefinitions, previewTeam, saveAgent } from './agents.mjs';
 import { listSkills } from './skills.mjs';
 import { draftTheme, getTheme, listThemes, saveTheme } from './themes.mjs';
+import { allowedHosts, hostAllowed, isLoopback, MODEL_RE, originAllowed, RESUME_RE, safeId, transcriptAllowed } from './guard.mjs';
 
 const MAX_BODY = 4 * 1024 * 1024;
 const VERSION = JSON.parse(await readFile(join(ROOT, 'package.json'), 'utf8')).version;
@@ -32,6 +33,7 @@ function parseArgs(argv) {
     else if (a === '--project') o.projects.push(argv[++i]);
     else if (a === '--name') o.name = argv[++i];
     else if (a === '--idle-exit') o.idleExit = Number(argv[++i]) || 0;
+    else if (a === '--allow-remote') o.allowRemote = true;
     else if (a === '--help' || a === '-h') o.help = true;
   }
   return o;
@@ -45,9 +47,21 @@ if (opts.help) {
   --host <addr>      bind address (default 127.0.0.1)
   --project <dir>    add a project and load its .claude/agents (repeatable)
   --name <text>      display name for the orchestrator
-  --idle-exit <sec>  stop after this long with no events and no open office`);
+  --idle-exit <sec>  stop after this long with no events and no open office
+  --allow-remote     allow --host to be an address other than this computer (exposes the office and its token)`);
   process.exit(0);
 }
+
+// The office page carries a token that can start Claude sessions, so the bridge stays on
+// this computer unless the user says otherwise in so many words.
+if (!isLoopback(opts.host) && !opts.allowRemote) {
+  console.error(`kantor: refusing to listen on ${opts.host}. The office page carries a token that can start Claude sessions;\n` +
+    'anyone who can reach that address could use it. Add --allow-remote if you really want this.');
+  process.exit(1);
+}
+const ALLOWED_HOSTS = allowedHosts(opts.port, opts);
+const BIND_ALL = opts.host === '0.0.0.0' || opts.host === '::';
+if (opts.allowRemote && !isLoopback(opts.host)) console.warn(`kantor: WARNING, reachable from other machines on ${opts.host}. Anyone there who opens the office gets its control token.`);
 
 ensureDataDir();
 const TOKEN = token();
@@ -154,6 +168,7 @@ const watcher = new TranscriptWatcher((target, u) => {
 const FILE_TOOLS = /^(Read|Edit|Write|MultiEdit|NotebookEdit|NotebookRead)$/;
 
 function handleHook(p) {
+  if (!p || typeof p !== 'object' || !safeId(p.session_id) || !safeId(p.agent_id)) return;
   lastActivity = Date.now();
   const result = applyHook(store, p);
   const c = chatFromHook(p);
@@ -166,7 +181,7 @@ function handleHook(p) {
     if (p.hook_event_name === 'SessionEnd') knownSessions.delete(sid); else knownSessions.add(sid);
     send({ type: 'sessions', sessions: sessions() });
   }
-  if (p.transcript_path) watcher.track(p.session_id, p.transcript_path);
+  if (p.transcript_path && transcriptAllowed(p.transcript_path)) watcher.track(p.session_id, p.transcript_path);
   if (p.hook_event_name === 'SessionEnd') { watcher.forget(p.session_id); inbox.delete(p.session_id); }
   if (p.cwd) {
     loadRoster(p.cwd).catch(() => {});
@@ -211,8 +226,7 @@ function json(res, code, body) {
 
 const tokenBuf = Buffer.from(TOKEN);
 function authed(req) {
-  const origin = req.headers.origin;
-  if (origin && origin !== `http://${req.headers.host}`) return false;
+  if (!originAllowed(req.headers.origin, ALLOWED_HOSTS)) return false;
   const given = Buffer.from(String(req.headers['x-kantor-token'] || req.headers['x-agent-office-token'] || ''));
   return given.length === tokenBuf.length && timingSafeEqual(given, tokenBuf);
 }
@@ -238,7 +252,11 @@ async function serveStatic(pathname, res) {
         // The page gets the control token; other sites cannot read it.
         body = Buffer.from(body.toString('utf8').replace('</head>', `<meta name="kantor-token" content="${TOKEN}">\n</head>`));
       }
-      res.writeHead(200, { 'content-type': MIME[extname(target)] || 'application/octet-stream', 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff' });
+      res.writeHead(200, {
+        'content-type': MIME[extname(target)] || 'application/octet-stream', 'cache-control': 'no-cache',
+        'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY',
+        'content-security-policy': "frame-ancestors 'none'", 'referrer-policy': 'no-referrer',
+      });
       res.end(body);
       return true;
     } catch { /* try next */ }
@@ -292,7 +310,11 @@ async function control(path, req, res) {
     if (!body.project || !String(body.prompt || '').trim()) return json(res, 400, { error: 'project dan prompt wajib diisi' });
     const mode = ['plan', 'acceptEdits', 'auto', 'default'].includes(body.mode) ? body.mode : 'acceptEdits';
     lastActivity = Date.now();
-    return json(res, 200, runs.start({ cwd: resolve(body.project), prompt: String(body.prompt), mode, model: body.model || undefined, resume: body.resume || undefined }));
+    const model = body.model ? String(body.model) : undefined;
+    const resume = body.resume ? String(body.resume) : undefined;
+    if (model && !MODEL_RE.test(model)) return json(res, 400, { error: 'model tidak valid' });
+    if (resume && !RESUME_RE.test(resume)) return json(res, 400, { error: 'resume harus berupa id sesi' });
+    return json(res, 200, runs.start({ cwd: resolve(body.project), prompt: String(body.prompt), mode, model, resume }));
   }
   let m = path.match(/^\/api\/run\/([\w-]+)\/stop$/);
   if (m) return json(res, 200, { stopped: runs.stop(m[1]) });
@@ -313,6 +335,11 @@ async function control(path, req, res) {
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   const path = url.pathname;
+  // DNS rebinding: a site whose name now points at 127.0.0.1 still sends its own Host.
+  if (!hostAllowed(req.headers.host, ALLOWED_HOSTS, { allowRemote: opts.allowRemote, bindAll: BIND_ALL })) {
+    res.writeHead(421, { 'content-type': 'text/plain; charset=utf-8' });
+    return res.end('Kantor only answers to 127.0.0.1, localhost and [::1].\n');
+  }
   try {
     if (req.method === 'POST' && (path === '/hook' || path === '/usage')) {
       // Hooks come from local processes. A browser page would send an Origin header.
@@ -321,7 +348,7 @@ const server = createServer(async (req, res) => {
       if (path === '/hook') handleHook(body);
       else {
         for (const u of Array.isArray(body) ? body : [body]) {
-          if (u.agentId && applyUsage(store, u.agentId, u)) send({ type: 'agents', agents: [store.agents[u.agentId]] });
+          if (u.agentId && safeId(u.agentId) && applyUsage(store, u.agentId, u)) send({ type: 'agents', agents: [store.agents[u.agentId]] });
         }
       }
       return json(res, 200, {});
@@ -335,6 +362,9 @@ const server = createServer(async (req, res) => {
       const sid = url.searchParams.get('session') || '';
       const wasConnected = Date.now() - (modSeen.get(sid) || 0) < 10_000;
       modSeen.set(sid, Date.now());
+      // A live session we never heard start (its SessionStart came while the bridge was
+      // still starting): its mod checking in is enough to put it in the office.
+      if (sid && !store.agents[mainIdFor(sid)]) handleHook({ hook_event_name: 'SessionStart', session_id: sid, source: 'mod' });
       const prompts = inbox.get(sid) || [];
       inbox.delete(sid);
       if (!wasConnected || prompts.length) send({ type: 'sessions', sessions: sessions() });
@@ -369,7 +399,19 @@ const server = createServer(async (req, res) => {
   }
 });
 
+// A session whose mod stopped asking for prompts has closed, even if its SessionEnd
+// event never arrived (Claude Code can exit before an async hook is sent).
+const MOD_GONE_MS = 45_000;
+function endSilentSessions(now = Date.now()) {
+  for (const [sid, seen] of modSeen) {
+    if (now - seen < MOD_GONE_MS) continue;
+    modSeen.delete(sid);
+    if (store.agents[mainIdFor(sid)]) handleHook({ hook_event_name: 'SessionEnd', session_id: sid, reason: 'mod_stopped' });
+  }
+}
+
 setInterval(() => {
+  endSilentSessions();
   const removed = pruneDone(store);
   if (removed.length) send({ type: 'remove', ids: removed });
   for (const sid of watcher.sessions.keys()) watcher.scan(sid).catch(() => {});

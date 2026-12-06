@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.1 (2026-12-06)
+
+Security fixes for 0.3.0, found by Kantor's own `reviewer` agent in a test run of the office. Please update.
+
+- **DNS rebinding (high):** a website whose name pointed at 127.0.0.1 could read the office token and start Claude sessions. The bridge now answers only to `127.0.0.1`, `localhost` and `[::1]`, and refuses any other browser `Origin`.
+- **Command injection on Windows (medium, high together with the above):** `model` and `resume` values reached `cmd.exe` unchecked. They are validated, and every argument passed through the Windows shell is quoted or refused.
+- Hook ids can no longer reach `Object.prototype`; transcripts are read only from Claude Code's own folder; a non-loopback `--host` needs `--allow-remote`; the page cannot be framed; git runs with fsmonitor off.
+
+Fixes:
+
+- The mod failed to load ("$.env.get takes a literal name"), so prompts from the office could not reach a running session.
+- A closed session leaves the office: the end-of-session event is sent before Claude Code exits, and a session whose mod stops checking in is closed after 45 seconds.
+- A running session shows up even when its start event was missed, as soon as its mod checks in; the start event is also retried while the bridge is starting.
+- A subagent whose first tool call arrives before its start event no longer shows up under its id.
+
 ## 0.3.0 (2026-12-06)
 
 The project is now called **Kantor**.

@@ -1,7 +1,8 @@
 // Starts a real bridge on a spare port with a fake `claude`, then drives its HTTP API.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn, execFileSync } from 'node:child_process';
+import { spawn, execFileSync, spawnSync } from 'node:child_process';
+import { request } from 'node:http';
 import { mkdtempSync, readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -46,6 +47,51 @@ test('control API needs the token', async () => {
   assert.equal(r.status, 401);
   const page = await (await fetch(base + '/')).text();
   assert.ok(page.includes(`content="${token}"`), 'page carries the token');
+});
+
+/** A raw request with a chosen Host header, as a DNS-rebinding page would send it. */
+const rawGet = (path, host, headers = {}) => new Promise((ok, fail) => {
+  const req = request({ host: '127.0.0.1', port, path, method: 'GET', headers: { host, ...headers } }, (res) => {
+    let body = '';
+    res.on('data', (c) => { body += c; });
+    res.on('end', () => ok({ status: res.statusCode, body, headers: res.headers }));
+  });
+  req.on('error', fail);
+  req.end();
+});
+
+test('a page reached through another host name gets nothing (DNS rebinding)', async () => {
+  const page = await rawGet('/', `evil.example:${port}`);
+  assert.equal(page.status, 421);
+  assert.ok(!page.body.includes(token), 'no token');
+  assert.equal((await rawGet('/api/state', `evil.example:${port}`)).status, 421);
+  assert.equal((await rawGet('/events', `evil.example:${port}`)).status, 421);
+  const own = await rawGet('/', `localhost:${port}`);
+  assert.equal(own.status, 200);
+  assert.equal(own.headers['x-frame-options'], 'DENY');
+  const r = await fetch(base + '/api/run', { method: 'POST', headers: { 'x-kantor-token': token, origin: `http://evil.example:${port}` }, body: '{}' });
+  assert.equal(r.status, 401, 'a foreign Origin is refused even with the token');
+});
+
+test('run refuses a model or resume value that could become a command', async () => {
+  const a = await api('/api/run', { project, prompt: 'hi', model: 'x & calc' });
+  assert.equal(a.status, 400);
+  const b = await api('/api/run', { project, prompt: 'hi', resume: 'abc & calc' });
+  assert.equal(b.status, 400);
+});
+
+test('a hook with a prototype-polluting id is ignored', async () => {
+  const r = await fetch(base + '/hook', { method: 'POST', body: JSON.stringify({ hook_event_name: 'PreToolUse', session_id: '__proto__', agent_id: '__proto__', tool_name: 'Read', tool_input: {} }) });
+  assert.equal(r.status, 200);
+  const state = (await api('/api/state')).body;
+  assert.ok(!state.agents.some((a) => String(a.id).includes('__proto__')));
+  assert.equal((await api('/api/health')).status, 200, 'still healthy');
+});
+
+test('the bridge refuses a non-loopback address without --allow-remote', () => {
+  const r = spawnSync(process.execPath, [join(root, 'bridge/server.mjs'), '--host', '0.0.0.0', '--port', String(port + 1)], { env: { ...process.env, KANTOR_HOME: home }, encoding: 'utf8', timeout: 5000 });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /allow-remote/);
 });
 
 test('project with a worktree, and file touches land in it', async () => {
@@ -122,6 +168,12 @@ test('make a theme: draft, repair, save, list', async () => {
   const list = (await api('/api/themes')).body;
   assert.ok(list.some((t) => t.id === 'pabrik-roti' && t.source === 'user'));
   assert.equal((await api('/api/themes/pabrik-roti')).body.name, 'Pabrik Roti');
+});
+
+test('a running session that checks in for prompts shows up even if its start was missed', async () => {
+  await api('/api/inbox?session=late-1');
+  const agents = (await api('/api/state')).body.agents;
+  assert.ok(agents.some((a) => a.id === 'main:late-1' && a.kind === 'orchestrator'));
 });
 
 test('start a session from the office and queue a prompt for a running one', async () => {

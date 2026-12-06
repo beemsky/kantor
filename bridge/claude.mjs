@@ -5,6 +5,7 @@
 import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { ROOT, env } from './paths.mjs';
+import { winShellArg } from './guard.mjs';
 
 // Sessions the office starts load this plugin, so their agents show up in the office too.
 const PLUGIN_ARGS = env('NO_PLUGIN_DIR') ? [] : ['--plugin-dir', ROOT];
@@ -19,11 +20,13 @@ function command() {
 export function spawnClaude(args, { cwd, input = '', env = {} } = {}) {
   const cmd = command();
   const script = /\.(m?js)$/i.test(cmd);
-  const child = spawn(script ? process.execPath : cmd, script ? [cmd, ...args] : args, {
+  // claude.cmd from npm needs cmd.exe on Windows, which re-parses the arguments as one
+  // command line: each one is quoted or refused (see winShellArg) before it gets there.
+  const shell = !script && WIN;
+  const child = spawn(script ? process.execPath : (shell ? winShellArg(cmd) : cmd), script ? [cmd, ...args] : (shell ? args.map(winShellArg) : args), {
     cwd,
     env: { ...process.env, ...env },
-    // claude.cmd from npm needs a shell on Windows; every argument here is a plain flag.
-    shell: !script && WIN,
+    shell,
     windowsHide: true,
     stdio: ['pipe', 'pipe', 'pipe'],
   });

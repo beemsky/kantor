@@ -23,7 +23,8 @@ const inside = (child, parent) => {
 
 function git(args, cwd) {
   return new Promise((ok) => {
-    execFile('git', args, { cwd, timeout: 4000, windowsHide: true, maxBuffer: 1024 * 1024 }, (err, stdout) => ok(err ? null : stdout.trim()));
+    // Read-only commands, and no fsmonitor: a repository's own config must not run a program here.
+    execFile('git', ['-c', 'core.fsmonitor=false', ...args], { cwd, timeout: 4000, windowsHide: true, maxBuffer: 1024 * 1024 }, (err, stdout) => ok(err ? null : stdout.trim()));
   });
 }
 

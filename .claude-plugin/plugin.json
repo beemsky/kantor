@@ -1,7 +1,7 @@
 {
   "name": "kantor",
   "displayName": "Kantor",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "A 3D office for your Claude Code team: watch every agent work, send prompts, hire subagents with their skills, and turn the office into any place you describe.",
   "author": {
     "name": "beemsky",

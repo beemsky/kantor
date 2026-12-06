@@ -11,7 +11,8 @@ const LOG_MAX = 200;
 const plain = (s, n) => trunc(String(s || '').replace(/```[\s\S]*?```/g, ' ').replace(/[#*_`>|]+/g, '').replace(/\s+/g, ' '), n);
 
 export function createStore() {
-  return { agents: {}, roster: {}, log: [], seq: 0 };
+  // Keyed by ids from hook payloads: no prototype, so an id like __proto__ is just a key.
+  return { agents: Object.create(null), roster: Object.create(null), log: [], seq: 0 };
 }
 
 export function mainIdFor(sessionId) {
@@ -29,7 +30,7 @@ function ensureAgent(store, id, init, now, changed) {
     a = store.agents[id] = {
       id,
       kind: init.kind || 'subagent',
-      name: init.name || init.agentType || id.slice(0, 8),
+      name: init.name || init.agentType || 'subagent',
       agentType: init.agentType || null,
       role: init.kind === 'orchestrator' ? 'boss' : (r?.role || guessRole(init.agentType || '', r?.description || '')),
       color: r?.color || null,
@@ -54,7 +55,15 @@ function ensureAgent(store, id, init, now, changed) {
       finishedAt: null,
     };
   } else if (init.agentType && !a.agentType) {
+    // Async hooks can arrive out of order: a subagent's first tool call may come before the
+    // event that names it. Take the name, colour, role and model now.
+    const r = rosterEntry(store, init.agentType);
     a.agentType = init.agentType;
+    if (a.name === 'subagent') a.name = init.agentType;
+    a.role = r?.role || guessRole(init.agentType, r?.description || '');
+    a.color = a.color || r?.color || null;
+    a.team = a.team || r?.team || null;
+    if (!a.model && r?.model && r.model !== 'inherit') { a.model = r.model; a.modelSource = 'roster'; }
   }
   changed.add(id);
   return a;

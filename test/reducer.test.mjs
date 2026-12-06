@@ -78,3 +78,17 @@ test('demo scenario runs through the reducer', () => {
   assert.ok(maxAgents >= 6, `saw ${maxAgents} agents`);
   assert.equal(Object.keys(s.agents).length, 0);
 });
+
+test('a subagent seen before its start event gets its name when the name arrives', () => {
+  const s = createStore();
+  setRoster(s, [{ name: 'researcher', model: 'opus', color: 'cyan' }]);
+  const base = { session_id: 'x', cwd: '/p' };
+  applyHook(s, { ...base, hook_event_name: 'PreToolUse', agent_id: 'aa0ce9f9b1', tool_name: 'Read', tool_input: { file_path: 'a.md' } });
+  assert.equal(s.agents.aa0ce9f9b1.name, 'subagent');
+  applyHook(s, { ...base, hook_event_name: 'SubagentStart', agent_id: 'aa0ce9f9b1', agent_type: 'researcher' });
+  const a = s.agents.aa0ce9f9b1;
+  assert.equal(a.name, 'researcher');
+  assert.equal(a.agentType, 'researcher');
+  assert.equal(a.color, 'cyan');
+  assert.equal(a.model, 'opus');
+});

@@ -6,12 +6,9 @@ let token = null
 let busy = false
 let sessionId = null
 
-async function envVar($, name) {
-  return (await $.env.get('KANTOR_' + name)) || (await $.env.get('AGENT_OFFICE_' + name))
-}
-
+// Variable names are written out in full: Claude Code lists what a mod reads from them.
 async function loadToken($) {
-  const custom = await envVar($, 'HOME')
+  const custom = (await $.env.get('KANTOR_HOME')) || (await $.env.get('AGENT_OFFICE_HOME'))
   const home = (await $.env.get('USERPROFILE')) || (await $.env.get('HOME'))
   // ~/.agent-office is where installs from before the rename keep it until the folder is moved.
   const dirs = custom ? [custom] : home ? [home + '/.kantor', home + '/.agent-office'] : []
@@ -32,7 +29,7 @@ async function poll($) {
   try {
     if (!token) token = await loadToken($)
     if (!token) return
-    const port = (await envVar($, 'PORT')) || '7777'
+    const port = (await $.env.get('KANTOR_PORT')) || (await $.env.get('AGENT_OFFICE_PORT')) || '7777'
     const res = await $.http.fetch('http://127.0.0.1:' + port + '/api/inbox?session=' + encodeURIComponent(sessionId), {
       headers: { 'x-kantor-token': token },
     })

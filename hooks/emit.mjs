@@ -14,14 +14,24 @@ process.stdin.on('end', async () => {
   if (label) {
     try { body = JSON.stringify({ ...JSON.parse(body || '{}'), office_label: label }); } catch { /* send as is */ }
   }
-  try {
-    await fetch(url, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: body || '{}',
-      signal: AbortSignal.timeout(1500),
-    });
-  } catch { /* bridge not running: ignore */ }
+  // SessionStart races the launcher that starts the bridge, so it keeps trying for a few
+  // seconds; every other event is sent once.
+  const patient = /"hook_event_name"\s*:\s*"SessionStart"/.test(body);
+  const until = Date.now() + (patient ? 4000 : 0);
+  for (;;) {
+    try {
+      await fetch(url, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: body || '{}',
+        signal: AbortSignal.timeout(1500),
+      });
+      break;
+    } catch {
+      if (Date.now() >= until) break; // bridge not running: give up quietly
+      await new Promise((r) => setTimeout(r, 400));
+    }
+  }
   process.exit(0);
 });
-setTimeout(() => process.exit(0), 3000).unref();
+setTimeout(() => process.exit(0), 4800).unref();
